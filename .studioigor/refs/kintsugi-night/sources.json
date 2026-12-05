@@ -1,0 +1,148 @@
+{
+  "title": "Paper kintsugi at night",
+  "text": "Rule: damage remains visible and becomes the ornament; color returns along deliberate seams rather than a soft reveal. Mood: contemplative, cool paper dusk with rare warm repair marks. Shape: layered paper hills, ink contours, geometric fractures. Color: indigo and ash with vermilion and gold only on healed edges.",
+  "palette": [
+    "#17243d",
+    "#344d72",
+    "#d8d2c2",
+    "#9b4138",
+    "#d59b48",
+    "#f0d477"
+  ],
+  "tags": [
+    "2D",
+    "paper",
+    "kintsugi",
+    "limited-palette"
+  ],
+  "items": [
+    {
+      "file": "steam-8921bf56.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/299680/ss_8921bf568fee48ef99318f931f90578ce210f5d3.1920x1080.jpg?t=1786420548",
+      "page": "https://store.steampowered.com/app/299680/",
+      "title": "Tengami — screenshot 1",
+      "credit": "Nyamyam",
+      "license": "© Nyamyam — moodboard only",
+      "api": "steam",
+      "query": "Tengami",
+      "generated": false,
+      "note": "Layered paper silhouettes create depth with a small palette and no heavy effects",
+      "w": 1280,
+      "h": 720,
+      "sha1": "8921bf568fee48ef99318f931f90578ce210f5d3"
+    },
+    {
+      "file": "steam-182cbcd4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/299680/ss_182cbcd4ac56f208c1b82c7b028cda45b11d9a3a.1920x1080.jpg?t=1786420548",
+      "page": "https://store.steampowered.com/app/299680/",
+      "title": "Tengami — screenshot 2",
+      "credit": "Nyamyam",
+      "license": "© Nyamyam — moodboard only",
+      "api": "steam",
+      "query": "Tengami",
+      "generated": false,
+      "note": "Cool dusk keeps a single luminous interaction point readable",
+      "w": 1280,
+      "h": 720,
+      "sha1": "182cbcd4ac56f208c1b82c7b028cda45b11d9a3a"
+    },
+    {
+      "file": "steam-56a1b1c6.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/299680/ss_56a1b1c68508ab54d354ab4bd61679f7918299f4.1920x1080.jpg?t=1786420548",
+      "page": "https://store.steampowered.com/app/299680/",
+      "title": "Tengami — screenshot 3",
+      "credit": "Nyamyam",
+      "license": "© Nyamyam — moodboard only",
+      "api": "steam",
+      "query": "Tengami",
+      "generated": false,
+      "note": "Overlapping rounded paper forms can turn revealed regions into physical layers",
+      "w": 1280,
+      "h": 720,
+      "sha1": "56a1b1c68508ab54d354ab4bd61679f7918299f4"
+    },
+    {
+      "file": "steam-8bc44797.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/299680/ss_8bc447973ef5cc9fd64e0442fab8d8fd96a89c25.1920x1080.jpg?t=1786420548",
+      "page": "https://store.steampowered.com/app/299680/",
+      "title": "Tengami — screenshot 4",
+      "credit": "Nyamyam",
+      "license": "© Nyamyam — moodboard only",
+      "api": "steam",
+      "query": "Tengami",
+      "generated": false,
+      "note": "A dark architectural silhouette anchors a soft field of paper color",
+      "w": 1280,
+      "h": 720,
+      "sha1": "8bc447973ef5cc9fd64e0442fab8d8fd96a89c25"
+    },
+    {
+      "file": "steam-9493c254.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/557600/ss_9493c2549394df3f4675078b1f6eab9f4d82d3bd.1920x1080.jpg?t=1729099787",
+      "page": "https://store.steampowered.com/app/557600/",
+      "title": "Gorogoa — screenshot 1",
+      "credit": "Buried Signal",
+      "license": "© Buried Signal — moodboard only",
+      "api": "steam",
+      "query": "Gorogoa",
+      "generated": false,
+      "note": "Panel borders make each before/after transformation feel authored",
+      "w": 1600,
+      "h": 900,
+      "sha1": "9493c2549394df3f4675078b1f6eab9f4d82d3bd"
+    },
+    {
+      "file": "steam-ae5c2e78.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/557600/ss_ae5c2e784e2fab9b8512dd31b7e31300cf3241a6.1920x1080.jpg?t=1729099787",
+      "page": "https://store.steampowered.com/app/557600/",
+      "title": "Gorogoa — screenshot 2",
+      "credit": "Buried Signal",
+      "license": "© Buried Signal — moodboard only",
+      "api": "steam",
+      "query": "Gorogoa",
+      "generated": false,
+      "note": "Sparse gold linework reads as a precious repair against desaturated paper",
+      "w": 1600,
+      "h": 900,
+      "sha1": "ae5c2e784e2fab9b8512dd31b7e31300cf3241a6"
+    },
+    {
+      "file": "steam-aa212d77.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/557600/ss_aa212d776cb3cd25316b3932c218c08f4843f4dd.1920x1080.jpg?t=1729099787",
+      "page": "https://store.steampowered.com/app/557600/",
+      "title": "Gorogoa — screenshot 3",
+      "credit": "Buried Signal",
+      "license": "© Buried Signal — moodboard only",
+      "api": "steam",
+      "query": "Gorogoa",
+      "generated": false,
+      "note": "One saturated object amid pale drawing gives restoration a precise focus",
+      "w": 1600,
+      "h": 900,
+      "sha1": "aa212d776cb3cd25316b3932c218c08f4843f4dd"
+    },
+    {
+      "file": "steam-a2c2926e.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/557600/ss_a2c2926eaf4b50ef6a329f3964d2ef2ea39f54d9.1920x1080.jpg?t=1729099787",
+      "page": "https://store.steampowered.com/app/557600/",
+      "title": "Gorogoa — screenshot 4",
+      "credit": "Buried Signal",
+      "license": "© Buried Signal — moodboard only",
+      "api": "steam",
+      "query": "Gorogoa",
+      "generated": false,
+      "note": "Framed ornamental scenes suggest revealed fragments without a busy full-screen HUD",
+      "w": 1600,
+      "h": 900,
+      "sha1": "a2c2926eaf4b50ef6a329f3964d2ef2ea39f54d9"
+    }
+  ],
+  "pros": [
+    "distinctive restoration identity",
+    "cheap layered 2D",
+    "excellent mobile readability"
+  ],
+  "cons": [
+    "less direct RGB spectacle than the concept"
+  ]
+}

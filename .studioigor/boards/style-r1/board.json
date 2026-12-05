@@ -1,0 +1,271 @@
+{
+  "title": "Style — round 1",
+  "subtitle": "rgb-pixel-canvas: three visual directions",
+  "question": "Direction chosen by the agent from the approved concept; board kept as evidence and reference.",
+  "mode": "none",
+  "options": [
+    {
+      "id": "midnight-atelier",
+      "title": "Midnight restoration atelier",
+      "text": "Rule: the room stays quiet and dark so every restored pixel feels like captured light. Mood: safe nocturnal focus, warm lamp against cold moon fill. Shape: a monumental square canvas, narrow brass controls, leafy soft frame. Color: charcoal and wood support full RGB only inside the artwork.",
+      "palette": [
+        "#111827",
+        "#273449",
+        "#70503b",
+        "#e7c48f",
+        "#f4f0e8",
+        "#67d9ff"
+      ],
+      "tags": [
+        "2D",
+        "pixel-canvas",
+        "cozy",
+        "URP"
+      ],
+      "pros": [
+        "matches existing concept",
+        "readable before/after",
+        "achievable on mobile"
+      ],
+      "cons": [
+        "dark UI must remain legible in daylight"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\steam-08397cb2.jpg",
+          "caption": "A large central work surface and narrow side inventory keep the creative action dominant",
+          "source": "https://store.steampowered.com/app/1210320/",
+          "credit": "niceplay games",
+          "license": "© niceplay games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\steam-1d128a1a.jpg",
+          "caption": "Decorative borders and restrained earth tones make controls feel like studio tools",
+          "source": "https://store.steampowered.com/app/1210320/",
+          "credit": "niceplay games",
+          "license": "© niceplay games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\steam-ee4916f5.jpg",
+          "caption": "Dense equipment reads through silhouette and repeated material rather than many colors",
+          "source": "https://store.steampowered.com/app/1210320/",
+          "credit": "niceplay games",
+          "license": "© niceplay games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\steam-89e56af6.jpg",
+          "caption": "Muted substrate lets a few growing colored details feel rewarding",
+          "source": "https://store.steampowered.com/app/1210320/",
+          "credit": "niceplay games",
+          "license": "© niceplay games — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\steam-142947eb.jpg",
+          "caption": "The easel composition makes the artwork the clear hero and keeps tools peripheral",
+          "source": "https://store.steampowered.com/app/1293180/",
+          "credit": "Goose Minded",
+          "license": "© Goose Minded — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\midnight-atelier\\gen-0cf246ef.png",
+          "caption": "Target frame: dark intimate atelier frames a gray-to-luminous pixel canvas",
+          "source": "",
+          "credit": "image generation",
+          "license": "generated for the project",
+          "generated": true
+        }
+      ]
+    },
+    {
+      "id": "cathedral-color",
+      "title": "Cathedral of color",
+      "text": "Rule: restored color behaves like light passing through glass; dark lead lines divide every luminous region. Mood: reverent wonder, high contrast, radiant center. Shape: circular windows and bold angular shards. Color: jewel RGB plus warm gold reserved for completion.",
+      "palette": [
+        "#120f1c",
+        "#39243e",
+        "#cb4057",
+        "#2aa7c7",
+        "#78c96b",
+        "#f4c66b"
+      ],
+      "tags": [
+        "2D",
+        "stained-glass",
+        "bold",
+        "URP"
+      ],
+      "pros": [
+        "strong RGB metaphor",
+        "progress reads instantly",
+        "static art can look premium"
+      ],
+      "cons": [
+        "ornament can overwhelm a 1000x1000 canvas"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-26f35876.jpg",
+          "caption": "A near-black silhouette makes one restored color family feel monumental",
+          "source": "https://store.steampowered.com/app/683320/",
+          "credit": "Nomada Studio",
+          "license": "© Nomada Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-804ffb40.jpg",
+          "caption": "Translucent pastel layers show how color can feel luminous without bloom everywhere",
+          "source": "https://store.steampowered.com/app/683320/",
+          "credit": "Nomada Studio",
+          "license": "© Nomada Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-5143ccab.jpg",
+          "caption": "Large negative space makes a small burst of restored pigment the event",
+          "source": "https://store.steampowered.com/app/683320/",
+          "credit": "Nomada Studio",
+          "license": "© Nomada Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-3974e46c.jpg",
+          "caption": "Cold monochrome zones can hold detail while waiting for color",
+          "source": "https://store.steampowered.com/app/683320/",
+          "credit": "Nomada Studio",
+          "license": "© Nomada Studio — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-cc80c298.jpg",
+          "caption": "Dark lead outlines keep complex colored shards legible",
+          "source": "https://store.steampowered.com/app/511470/",
+          "credit": "Onyx Lute",
+          "license": "© Onyx Lute — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-6ddbf854.jpg",
+          "caption": "Warm backlight through segmented glass gives a clear completed-state reward",
+          "source": "https://store.steampowered.com/app/511470/",
+          "credit": "Onyx Lute",
+          "license": "© Onyx Lute — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-3e2496fb.jpg",
+          "caption": "Empty black segments preview missing color without adding a separate overlay",
+          "source": "https://store.steampowered.com/app/511470/",
+          "credit": "Onyx Lute",
+          "license": "© Onyx Lute — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\cathedral-color\\steam-3cf706c4.jpg",
+          "caption": "A restrained dark frame lets turquoise and amber guide attention",
+          "source": "https://store.steampowered.com/app/511470/",
+          "credit": "Onyx Lute",
+          "license": "© Onyx Lute — moodboard only",
+          "generated": false
+        }
+      ]
+    },
+    {
+      "id": "kintsugi-night",
+      "title": "Paper kintsugi at night",
+      "text": "Rule: damage remains visible and becomes the ornament; color returns along deliberate seams rather than a soft reveal. Mood: contemplative, cool paper dusk with rare warm repair marks. Shape: layered paper hills, ink contours, geometric fractures. Color: indigo and ash with vermilion and gold only on healed edges.",
+      "palette": [
+        "#17243d",
+        "#344d72",
+        "#d8d2c2",
+        "#9b4138",
+        "#d59b48",
+        "#f0d477"
+      ],
+      "tags": [
+        "2D",
+        "paper",
+        "kintsugi",
+        "limited-palette"
+      ],
+      "pros": [
+        "distinctive restoration identity",
+        "cheap layered 2D",
+        "excellent mobile readability"
+      ],
+      "cons": [
+        "less direct RGB spectacle than the concept"
+      ],
+      "media": [
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-8921bf56.jpg",
+          "caption": "Layered paper silhouettes create depth with a small palette and no heavy effects",
+          "source": "https://store.steampowered.com/app/299680/",
+          "credit": "Nyamyam",
+          "license": "© Nyamyam — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-182cbcd4.jpg",
+          "caption": "Cool dusk keeps a single luminous interaction point readable",
+          "source": "https://store.steampowered.com/app/299680/",
+          "credit": "Nyamyam",
+          "license": "© Nyamyam — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-56a1b1c6.jpg",
+          "caption": "Overlapping rounded paper forms can turn revealed regions into physical layers",
+          "source": "https://store.steampowered.com/app/299680/",
+          "credit": "Nyamyam",
+          "license": "© Nyamyam — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-8bc44797.jpg",
+          "caption": "A dark architectural silhouette anchors a soft field of paper color",
+          "source": "https://store.steampowered.com/app/299680/",
+          "credit": "Nyamyam",
+          "license": "© Nyamyam — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-9493c254.jpg",
+          "caption": "Panel borders make each before/after transformation feel authored",
+          "source": "https://store.steampowered.com/app/557600/",
+          "credit": "Buried Signal",
+          "license": "© Buried Signal — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-ae5c2e78.jpg",
+          "caption": "Sparse gold linework reads as a precious repair against desaturated paper",
+          "source": "https://store.steampowered.com/app/557600/",
+          "credit": "Buried Signal",
+          "license": "© Buried Signal — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-aa212d77.jpg",
+          "caption": "One saturated object amid pale drawing gives restoration a precise focus",
+          "source": "https://store.steampowered.com/app/557600/",
+          "credit": "Buried Signal",
+          "license": "© Buried Signal — moodboard only",
+          "generated": false
+        },
+        {
+          "src": "..\\..\\refs\\kintsugi-night\\steam-a2c2926e.jpg",
+          "caption": "Framed ornamental scenes suggest revealed fragments without a busy full-screen HUD",
+          "source": "https://store.steampowered.com/app/557600/",
+          "credit": "Buried Signal",
+          "license": "© Buried Signal — moodboard only",
+          "generated": false
+        }
+      ]
+    }
+  ]
+}

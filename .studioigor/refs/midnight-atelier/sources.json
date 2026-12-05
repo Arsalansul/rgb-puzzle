@@ -1,0 +1,136 @@
+{
+  "title": "Midnight restoration atelier",
+  "text": "Rule: the room stays quiet and dark so every restored pixel feels like captured light. Mood: safe nocturnal focus, warm lamp against cold moon fill. Shape: a monumental square canvas, narrow brass controls, leafy soft frame. Color: charcoal and wood support full RGB only inside the artwork.",
+  "palette": [
+    "#111827",
+    "#273449",
+    "#70503b",
+    "#e7c48f",
+    "#f4f0e8",
+    "#67d9ff"
+  ],
+  "tags": [
+    "2D",
+    "pixel-canvas",
+    "cozy",
+    "URP"
+  ],
+  "items": [
+    {
+      "file": "steam-08397cb2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1210320/ss_a5197ad5bb35e9899c9e751820cdb9dbc0ceb308.1920x1080.jpg?t=1793194728",
+      "page": "https://store.steampowered.com/app/1210320/",
+      "title": "Potion Craft: Alchemist Simulator — screenshot 1",
+      "credit": "niceplay games",
+      "license": "© niceplay games — moodboard only",
+      "api": "steam",
+      "query": "Potion Craft: Alchemist Simulator",
+      "generated": false,
+      "note": "A large central work surface and narrow side inventory keep the creative action dominant",
+      "w": 1600,
+      "h": 900,
+      "sha1": "08397cb2a4c0c264f73fe1c25f262a21973bd0a4"
+    },
+    {
+      "file": "steam-1d128a1a.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1210320/ss_594f4f435a27c625e0f5c8d3603883c9e293b967.1920x1080.jpg?t=1793194728",
+      "page": "https://store.steampowered.com/app/1210320/",
+      "title": "Potion Craft: Alchemist Simulator — screenshot 2",
+      "credit": "niceplay games",
+      "license": "© niceplay games — moodboard only",
+      "api": "steam",
+      "query": "Potion Craft: Alchemist Simulator",
+      "generated": false,
+      "note": "Decorative borders and restrained earth tones make controls feel like studio tools",
+      "w": 1600,
+      "h": 900,
+      "sha1": "1d128a1a90459d9474b16160bedd742ae702d633"
+    },
+    {
+      "file": "steam-ee4916f5.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1210320/ss_a0c1d496af8071557b72dae3dc3f7c01aa9d9c0a.1920x1080.jpg?t=1793194728",
+      "page": "https://store.steampowered.com/app/1210320/",
+      "title": "Potion Craft: Alchemist Simulator — screenshot 3",
+      "credit": "niceplay games",
+      "license": "© niceplay games — moodboard only",
+      "api": "steam",
+      "query": "Potion Craft: Alchemist Simulator",
+      "generated": false,
+      "note": "Dense equipment reads through silhouette and repeated material rather than many colors",
+      "w": 1600,
+      "h": 900,
+      "sha1": "ee4916f55d90cba9e5cde1b5a2509912469bef36"
+    },
+    {
+      "file": "steam-89e56af6.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1210320/ss_f447d0b33536c3c8137eff3fd21be5126955c8b3.1920x1080.jpg?t=1793194728",
+      "page": "https://store.steampowered.com/app/1210320/",
+      "title": "Potion Craft: Alchemist Simulator — screenshot 4",
+      "credit": "niceplay games",
+      "license": "© niceplay games — moodboard only",
+      "api": "steam",
+      "query": "Potion Craft: Alchemist Simulator",
+      "generated": false,
+      "note": "Muted substrate lets a few growing colored details feel rewarding",
+      "w": 1600,
+      "h": 900,
+      "sha1": "89e56af6e09f29c645b8566ac81bc584bdfbc236"
+    },
+    {
+      "file": "steam-142947eb.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1293180/ss_585aa9dead58d84f33c5cb68cf03c832420eef91.1920x1080.jpg?t=1769168831",
+      "page": "https://store.steampowered.com/app/1293180/",
+      "title": "SuchArt: Genius Artist Simulator — screenshot 3",
+      "credit": "Goose Minded",
+      "license": "© Goose Minded — moodboard only",
+      "api": "steam",
+      "query": "SuchArt: Genius Artist Simulator",
+      "generated": false,
+      "note": "The easel composition makes the artwork the clear hero and keeps tools peripheral",
+      "w": 1600,
+      "h": 900,
+      "sha1": "142947ebc628c7baa4103a835e960db402865698"
+    },
+    {
+      "file": "gen-0cf246ef.png",
+      "url": "",
+      "page": "",
+      "title": "rgb-restoration-gameplay-concept-v1",
+      "credit": "image generation",
+      "license": "generated for the project",
+      "api": "generated",
+      "query": "",
+      "generated": true,
+      "note": "Target frame: dark intimate atelier frames a gray-to-luminous pixel canvas",
+      "w": 1672,
+      "h": 941,
+      "sha1": "0cf246ef34785bda716bcd0b49c1d7a33a405b25",
+      "prompt": "Existing project gameplay concept"
+    }
+  ],
+  "dropped": [
+    {
+      "file": "steam-a418981a.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1293180/ss_542762b20b0ace35a3786fc01dc97713aa960a8d.1920x1080.jpg?t=1769168831",
+      "sha1": "a418981aa5382b32687409364b11ee4e7a5390ca"
+    },
+    {
+      "file": "steam-74479b6f.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1293180/ss_7bc8e2772ec4477e1d7d08c8dd2c42c48895a2b6.1920x1080.jpg?t=1769168831",
+      "sha1": "74479b6ff7e9fc47c5134ea0663d909a938bb947"
+    },
+    {
+      "file": "steam-a101e5e7.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1293180/ss_4744daa4982e31ef1fe299c1c56772c024045eca.1920x1080.jpg?t=1769168831",
+      "sha1": "a101e5e7fdb0bdef619211d66c17913d887b6f9f"
+    }
+  ],
+  "pros": [
+    "matches existing concept",
+    "readable before/after",
+    "achievable on mobile"
+  ],
+  "cons": [
+    "dark UI must remain legible in daylight"
+  ]
+}

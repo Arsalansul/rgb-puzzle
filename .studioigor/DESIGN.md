@@ -16,9 +16,9 @@ A living document. Changes after playtests — with a line in "Changelog".
 | id | idea | why it's fun | cost S/M/L | point (phase) | status |
 |---|---|---|---|---|---|
 | GD01 | Призрачный подмалёвок | Слабый ориентир обещает образ, но игрок сам выбирает порядок и смесь каналов | S | 1 | approved → M01 |
-| GD02 | Резонанс чистого цвета | Точное попадание нужной смесью даёт короткую волну света и экономит краску | M | 1 | proposed |
+| GD02 | Резонанс чистого цвета | Точное попадание нужной смесью даёт короткую волну света и экономит краску | M | 1 | deferred until resource loop selection |
 | GD03 | Живой участок холста | Завершённый фрагмент начинает едва двигаться или звучать, превращая восстановление в открытие | M | 1 | approved; deferred until M01 is fun |
-| GD04 | Цветовая археология | Некоторые слои проявляются только необычной последовательностью R/G/B, создавая маленькие открытия | M | 1 | proposed |
+| GD04 | Цветовая археология | Некоторые слои проявляются только необычной последовательностью R/G/B, создавая маленькие открытия | M | 1 | deferred until M01 playtest |
 
 ## Content
 | id | new | signature moment | difficulty 1–10 | axes of difference from the neighbor | story beat | status |

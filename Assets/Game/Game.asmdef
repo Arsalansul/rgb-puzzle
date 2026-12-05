@@ -1,0 +1,6 @@
+{
+  "name": "RGBPixelCanvas.Game",
+  "rootNamespace": "RGBPixelCanvas",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true
+}

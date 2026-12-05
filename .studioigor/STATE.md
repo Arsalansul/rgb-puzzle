@@ -1,7 +1,7 @@
 # studioigor — rgb-pixel-canvas
 
 PROJECT: rgb-pixel-canvas
-PHASE: 3 — Platform and engine
+PHASE: 4 — Environment
 UPDATED: 2026-12-05 15:46
 
 ## Now

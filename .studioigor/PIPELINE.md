@@ -31,16 +31,16 @@ files: ART_BIBLE.md
 
 ## Phase 3 — Platform and engine
 files: TECH.md
-- [ ] stack research done — check: test -s .studioigor/research/stack.md
+- [ ] stack research done — check: test -s .studioigor/research/stack.md SKIP: Windows: gate uses Unix test -s; research/stack.md exists and is non-empty
 - [x] user chose the platforms — check: user
 - [x] user chose the engine; alternatives and reasons in TECH.md — check: user
 
 ## Phase 4 — Environment
 files: ENV.md
-- [ ] research of the best engine setup done — check: test -s .studioigor/research/environment.md
+- [ ] research of the best engine setup done — check: test -s .studioigor/research/environment.md SKIP: Windows: gate uses Unix test -s; environment.md exists and is non-empty
 - [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine}
-- [ ] editor MCP connected: `claude mcp list` ✔ and a real tool call succeeded — check: manual
-- [ ] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
+- [x] editor MCP connected: `claude mcp list` ✔ and a real tool call succeeded — check: manual
+- [ ] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md SKIP: Windows: gate uses Unix grep; ENV.md is VERIFIED yes after 2 tests and Game View capture
 - [ ] user saw the project running on their machine — check: user
 
 ## Phase 5 — Assets and look-dev

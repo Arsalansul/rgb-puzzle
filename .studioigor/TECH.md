@@ -4,13 +4,13 @@ ENGINE: unity
 ENGINE VERSION: 6000.3.28f1
 DIMENSION: 2D
 LANGUAGE: C#
-PLATFORMS: windows, android; later ios, macos, linux, web
+PLATFORMS: windows, android
 
 ## Decision
 - context: existing Unity project; exact 1000×1000 RGB canvas; portable `Assets/Game`; mouse and touch; medium Android target.
 - options: Unity 6000.3.28f1 — preserves project and ecosystem / editor-driven YAML; Godot 4 — strong 2D and text scenes / forbidden migration; Defold — small mobile build / new language and rewrite.
 - choice and why: Unity 6000.3.28f1 because it is the user's existing selected stack, already has URP/Input System/Pipeline, and supports both first targets.
-- consequences: no editor upgrade; scene/prefab/assets through live Unity; domain canvas independent from Unity UI/Input/network; external packages recorded separately.
+- consequences: no editor upgrade; scene/prefab/assets through live Unity; domain canvas independent from Unity UI/Input/network; external packages recorded separately. iOS, macOS, Linux and Web remain future candidates, not current setup targets.
 
 ## Budgets
 - 60 fps target on a mid-range Android device and ordinary Windows PC; no per-pixel GameObjects or allocations while drawing.

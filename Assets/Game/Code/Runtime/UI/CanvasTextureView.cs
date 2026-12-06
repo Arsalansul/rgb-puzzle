@@ -1,0 +1,124 @@
+using RGBPixelCanvas.Canvas;
+using RGBPixelCanvas.Painting;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+
+namespace RGBPixelCanvas.UI
+{
+    [RequireComponent(typeof(RawImage))]
+    public sealed class CanvasTextureView : MonoBehaviour
+    {
+        private const int TileSize = 64;
+        private RawImage image;
+        private Texture source;
+        private Rect sourceUv;
+        private Texture2D texture, tile;
+        private Color32[] reference;
+        private RgbCanvasModel model;
+        private IPaintCommandProcessor processor;
+        private PixelRegion dirty;
+        private float ghostBrightness;
+        private bool partialUpload;
+
+        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, float underpainting)
+        {
+            image = GetComponent<RawImage>();
+            source = image.texture; sourceUv = image.uvRect;
+            model = canvas; processor = commands; ghostBrightness = underpainting;
+            reference = ReadReference(source, sourceUv, model.Width, model.Height);
+            texture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
+                { name = "Restoration Canvas", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            partialUpload = (SystemInfo.copyTextureSupport & CopyTextureSupport.Basic) != 0;
+            if (partialUpload)
+            {
+                texture.Apply(false, true);
+                tile = new Texture2D(TileSize, TileSize, TextureFormat.RGBA32, false);
+            }
+            image.texture = texture;
+            image.uvRect = new Rect(0, 0, 1, 1);
+            processor.Changed += MarkDirty;
+            dirty = new PixelRegion(0, 0, model.Width, model.Height);
+            Flush();
+        }
+
+        private void MarkDirty(PixelRegion region) => dirty = dirty.Union(region);
+        private void LateUpdate() => Flush();
+
+        public void Flush()
+        {
+            if (model == null || dirty.IsEmpty) return;
+            if (partialUpload)
+            {
+                for (int y = dirty.Y; y < dirty.Y + dirty.Height; y += TileSize)
+                for (int x = dirty.X; x < dirty.X + dirty.Width; x += TileSize)
+                {
+                    int width = Mathf.Min(TileSize, dirty.X + dirty.Width - x);
+                    int height = Mathf.Min(TileSize, dirty.Y + dirty.Height - y);
+                    var pixels = tile.GetPixelData<Color32>(0);
+                    for (int row = 0; row < height; row++)
+                    for (int col = 0; col < width; col++)
+                        pixels[row * TileSize + col] = RenderPixel((y + row) * model.Width + x + col);
+                    tile.Apply(false, false);
+                    Graphics.CopyTexture(tile, 0, 0, 0, 0, width, height, texture, 0, 0, x, y);
+                }
+            }
+            else
+            {
+                // Older GPUs cannot copy texture regions: retain a correct full-upload fallback.
+                var pixels = texture.GetPixelData<Color32>(0);
+                for (int y = dirty.Y; y < dirty.Y + dirty.Height; y++)
+                for (int x = dirty.X; x < dirty.X + dirty.Width; x++)
+                    pixels[y * model.Width + x] = RenderPixel(y * model.Width + x);
+                texture.Apply(false, false);
+            }
+            dirty = default;
+        }
+
+        private Color32 RenderPixel(int index)
+        {
+            var channels = model.Channels;
+            float r = channels[index * 3] / (float)model.Maximum;
+            float g = channels[index * 3 + 1] / (float)model.Maximum;
+            float b = channels[index * 3 + 2] / (float)model.Maximum;
+            Color32 target = reference[index];
+            float ghost = (target.r * .2126f + target.g * .7152f + target.b * .0722f)
+                * ghostBrightness * (1 - Mathf.Max(r, Mathf.Max(g, b)));
+            return new Color32((byte)Mathf.Clamp(ghost + target.r * r, 0, 255),
+                (byte)Mathf.Clamp(ghost + target.g * g, 0, 255),
+                (byte)Mathf.Clamp(ghost + target.b * b, 0, 255), 255);
+        }
+
+        private static Color32[] ReadReference(Texture source, Rect uv, int width, int height)
+        {
+            var previous = RenderTexture.active;
+            var temporary = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+            Texture2D copy = null;
+            try
+            {
+                Graphics.Blit(source, temporary, uv.size, uv.position);
+                RenderTexture.active = temporary;
+                copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                return copy.GetPixels32();
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(temporary);
+                if (copy != null) Destroy(copy);
+            }
+        }
+
+        public void Release()
+        {
+            if (processor != null) processor.Changed -= MarkDirty;
+            if (image != null && image.texture == texture)
+            { image.texture = source; image.uvRect = sourceUv; }
+            if (texture != null) Destroy(texture);
+            if (tile != null) Destroy(tile);
+            texture = null; tile = null; reference = null; model = null; processor = null;
+        }
+        private void OnDestroy() => Release();
+    }
+}

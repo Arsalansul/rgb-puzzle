@@ -1,6 +1,6 @@
 {
   "name": "RGBPixelCanvas.Game",
   "rootNamespace": "RGBPixelCanvas",
-  "references": ["Unity.InputSystem"],
+  "references": ["Unity.InputSystem", "Unity.ugui", "Unity.Collections"],
   "autoReferenced": true
 }

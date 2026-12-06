@@ -2,10 +2,10 @@
 
 PROJECT: rgb-pixel-canvas
 PHASE: 4 — Environment
-UPDATED: 2026-12-05 15:46
+UPDATED: 2026-12-07 00:19
 
 ## Now
-Фаза 4: проверить Unity Editor/CLI/license/modules/Pipeline, настроить проверяемые RUN/TEST/BUILD/CAPTURE/EDITOR.
+User playtest in BrushGym: brush feel and visual feedback. No new mechanics until feedback.
 
 ## Open questions
 - none
@@ -17,3 +17,4 @@ UPDATED: 2026-12-05 15:46
 | 2026-12-05 15:37 | 1 — Idea | Фаза 1 завершена: утверждены реставрационная фантазия, scope brush gym, pillars и хуки GD01/GD03; найден и принят существующий gameplay concept. | Фаза 2: извлечь визуальную систему из концепта и подтвердить style lock. |
 | 2026-12-05 15:45 | 2 — Style | Фаза 2 завершена: 3 направления, 22 референса, board style-r1 и art bible; выбран стиль полуночной мастерской. | Фаза 3: зафиксировать предопределённый стек Unity 2D и платформы Windows/Android на основе свежей проверки. |
 | 2026-12-05 15:46 | 3 — Platform and engine | Фаза 3 завершена: Unity 6000.3.28f1/C#/2D и Windows+Android закреплены; архитектурные и performance budgets записаны. | Фаза 4: проверить Unity Editor/CLI/license/modules/Pipeline, настроить проверяемые RUN/TEST/BUILD/CAPTURE/EDITOR. |
+| 2026-12-07 00:19 | 4 — Environment | Canvas brush refactor verified: MVP presenter, command processor, independent RGB model, ScriptableObject settings. 9/9 EditMode tests passed; PlayMode Canvas raycast, click, hold, RGB switch and stroke Undo passed. Unity console: zero errors/warnings. Preserved current radius 32 and 1 impact/sec. | User playtest in BrushGym: brush feel and visual feedback. No new mechanics until feedback. |

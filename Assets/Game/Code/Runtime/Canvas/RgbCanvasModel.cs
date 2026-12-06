@@ -1,89 +1,63 @@
 using System;
-using UnityEngine;
 
 namespace RGBPixelCanvas.Canvas
 {
     public enum PaintChannel : byte { Red, Green, Blue }
 
+    public readonly struct PixelRegion
+    {
+        public readonly int X, Y, Width, Height;
+        public bool IsEmpty => Width <= 0 || Height <= 0;
+        public PixelRegion(int x, int y, int width, int height)
+        { X = x; Y = y; Width = width; Height = height; }
+        public PixelRegion Union(PixelRegion other)
+        {
+            if (IsEmpty) return other;
+            if (other.IsEmpty) return this;
+            int x = Math.Min(X, other.X), y = Math.Min(Y, other.Y);
+            return new PixelRegion(x, y, Math.Max(X + Width, other.X + other.Width) - x,
+                Math.Max(Y + Height, other.Y + other.Height) - y);
+        }
+    }
+
     public sealed class RgbCanvasModel
     {
-        private readonly Color32[] pixels;
-        private RectInt dirty;
-        private bool hasDirty;
-
+        private readonly ushort[] channels;
         public int Width { get; }
         public int Height { get; }
-        public ReadOnlySpan<Color32> Pixels => pixels;
+        public ushort Maximum { get; }
+        public ReadOnlySpan<ushort> Channels => channels;
 
-        public RgbCanvasModel(int width, int height)
+        public RgbCanvasModel(int width, int height, ushort maximum = ushort.MaxValue)
         {
-            Width = width;
-            Height = height;
-            pixels = new Color32[width * height];
-            for (var i = 0; i < pixels.Length; i++) pixels[i] = new Color32(9, 10, 14, 255);
-            dirty = new RectInt(0, 0, width, height);
-            hasDirty = true;
+            if (width <= 0 || height <= 0 || maximum == 0)
+                throw new ArgumentOutOfRangeException(nameof(width));
+            Width = width; Height = height; Maximum = maximum;
+            channels = new ushort[checked(width * height * 3)];
         }
-
-        public void AddCircle(int centerX, int centerY, int radius, PaintChannel channel, byte amount)
+        public ushort GetChannel(int x, int y, PaintChannel channel)
         {
-            var minX = Mathf.Max(0, centerX - radius);
-            var maxX = Mathf.Min(Width - 1, centerX + radius);
-            var minY = Mathf.Max(0, centerY - radius);
-            var maxY = Mathf.Min(Height - 1, centerY + radius);
-            var radiusSquared = radius * radius;
-
-            for (var y = minY; y <= maxY; y++)
-            for (var x = minX; x <= maxX; x++)
-            {
-                var dx = x - centerX;
-                var dy = y - centerY;
-                if (dx * dx + dy * dy > radiusSquared) continue;
-                var index = y * Width + x;
-                var pixel = pixels[index];
-                switch (channel)
-                {
-                    case PaintChannel.Red: pixel.r = AddSaturated(pixel.r, amount); break;
-                    case PaintChannel.Green: pixel.g = AddSaturated(pixel.g, amount); break;
-                    case PaintChannel.Blue: pixel.b = AddSaturated(pixel.b, amount); break;
-                }
-                pixels[index] = pixel;
-            }
-
-            MarkDirty(new RectInt(minX, minY, maxX - minX + 1, maxY - minY + 1));
+            ValidatePoint(x, y); ValidateChannel(channel);
+            return channels[(y * Width + x) * 3 + (int)channel];
         }
-
-        public bool TryConsumeDirty(out RectInt region)
+        internal bool Add(int x, int y, PaintChannel channel, int amount)
         {
-            region = dirty;
-            hasDirty = false;
-            dirty = default;
-            return region.width > 0 && region.height > 0;
+            int index = (y * Width + x) * 3 + (int)channel;
+            ushort next = (ushort)Math.Min(Maximum, (long)channels[index] + amount);
+            if (next == channels[index]) return false;
+            channels[index] = next;
+            return true;
         }
-
-        public Color32[] CopyRegion(RectInt region)
+        internal ushort[] Capture() => (ushort[])channels.Clone();
+        internal void Restore(ushort[] snapshot) => Array.Copy(snapshot, channels, channels.Length);
+        internal void ValidatePoint(int x, int y)
         {
-            var copy = new Color32[region.width * region.height];
-            for (var row = 0; row < region.height; row++)
-                Array.Copy(pixels, (region.y + row) * Width + region.x, copy, row * region.width, region.width);
-            return copy;
+            if (x < 0 || y < 0 || x >= Width || y >= Height)
+                throw new ArgumentOutOfRangeException(nameof(x));
         }
-
-        private static byte AddSaturated(byte value, byte amount) => (byte)Mathf.Min(255, value + amount);
-
-        private void MarkDirty(RectInt region)
+        internal static void ValidateChannel(PaintChannel channel)
         {
-            dirty = hasDirty ? Union(dirty, region) : region;
-            hasDirty = true;
-        }
-
-        private static RectInt Union(RectInt a, RectInt b)
-        {
-            var xMin = Mathf.Min(a.xMin, b.xMin);
-            var yMin = Mathf.Min(a.yMin, b.yMin);
-            var xMax = Mathf.Max(a.xMax, b.xMax);
-            var yMax = Mathf.Max(a.yMax, b.yMax);
-            return new RectInt(xMin, yMin, xMax - xMin, yMax - yMin);
+            if (channel > PaintChannel.Blue) throw new ArgumentOutOfRangeException(nameof(channel));
         }
     }
 }

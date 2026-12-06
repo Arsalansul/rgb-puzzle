@@ -1,0 +1,66 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace RGBPixelCanvas.Input
+{
+    [RequireComponent(typeof(RectTransform))]
+    public sealed class CanvasPointerInput : MonoBehaviour, IPointerDownHandler, IPointerUpHandler,
+        IDragHandler, IInitializePotentialDragHandler, IPointerExitHandler, IPointerEnterHandler
+    {
+        private RectTransform surface;
+        private int pointerId = int.MinValue;
+        public event Action<Vector2> StrokeStarted;
+        public event Action StrokeEnded;
+        public Vector2 Position { get; private set; }
+        public bool IsHeld => pointerId != int.MinValue;
+        public bool IsInside { get; private set; }
+        public int PathVersion { get; private set; }
+        private void Awake() => surface = (RectTransform)transform;
+        public void OnInitializePotentialDrag(PointerEventData data) => data.useDragThreshold = false;
+        public void OnPointerDown(PointerEventData data)
+        {
+            if (IsHeld || data.button != PointerEventData.InputButton.Left || !ReadPosition(data)) return;
+            pointerId = data.pointerId;
+            StrokeStarted?.Invoke(Position);
+        }
+        public void OnDrag(PointerEventData data)
+        {
+            if (data.pointerId == pointerId) ReadPosition(data);
+        }
+        public void OnPointerUp(PointerEventData data)
+        {
+            if (data.pointerId == pointerId) { ReadPosition(data); CancelStroke(); }
+        }
+        public void OnPointerExit(PointerEventData data)
+        {
+            if (data.pointerId != pointerId) return;
+            IsInside = false; PathVersion++;
+        }
+        public void OnPointerEnter(PointerEventData data)
+        {
+            if (data.pointerId == pointerId) { ReadPosition(data); PathVersion++; }
+        }
+        private bool ReadPosition(PointerEventData data)
+        {
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(surface, data.position,
+                data.pressEventCamera, out var point)) return false;
+            var rect = surface.rect;
+            bool inside = rect.Contains(point);
+            if (inside != IsInside) PathVersion++;
+            IsInside = inside;
+            if (!inside) return false;
+            Position = new Vector2((point.x - rect.xMin) / rect.width, (point.y - rect.yMin) / rect.height);
+            return true;
+        }
+        public void CancelStroke()
+        {
+            if (!IsHeld) return;
+            pointerId = int.MinValue;
+            StrokeEnded?.Invoke();
+        }
+        private void OnDisable() => CancelStroke();
+        private void OnApplicationFocus(bool focused) { if (!focused) CancelStroke(); }
+        private void OnApplicationPause(bool paused) { if (paused) CancelStroke(); }
+    }
+}

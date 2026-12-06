@@ -16,5 +16,5 @@ MonoBehaviour:
   pixelSize: 1
   amount: 1
   impactsPerSecond: 10
-  undoLimit: 4
+  undoLimit: 0
   underpaintingBrightness: 0

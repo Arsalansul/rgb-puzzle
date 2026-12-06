@@ -27,7 +27,6 @@ namespace RGBPixelCanvas.UI
             input.StrokeStarted += Begin;
             input.StrokeEnded += End;
             palette.ChannelRequested += SelectChannel;
-            palette.UndoRequested += Undo;
             RefreshPalette();
         }
         private void Begin(Vector2 normalized)
@@ -56,7 +55,7 @@ namespace RGBPixelCanvas.UI
             Mathf.Clamp((int)(normalized.y * model.Height), 0, model.Height - 1));
         private void Paint(Vector2Int from, Vector2Int to)
         {
-            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, settings.Amount));
+            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, settings.Amount * input.StrokeDirection));
         }
         private void End()
         {
@@ -68,15 +67,12 @@ namespace RGBPixelCanvas.UI
         }
         private void SelectChannel(PaintChannel value)
         { input.CancelStroke(); channel = value; RefreshPalette(); }
-        private void Undo()
-        { input.CancelStroke(); processor.Undo(); RefreshPalette(); }
-        private void RefreshPalette() => palette.Show(channel, processor.CanUndo);
+        private void RefreshPalette() => palette.Show(channel);
         public void Dispose()
         {
             End();
             input.StrokeStarted -= Begin; input.StrokeEnded -= End;
             palette.ChannelRequested -= SelectChannel;
-            palette.UndoRequested -= Undo;
         }
     }
 }

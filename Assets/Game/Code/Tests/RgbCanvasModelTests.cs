@@ -8,6 +8,20 @@ namespace RGBPixelCanvas.Tests
     public sealed class RgbCanvasModelTests
     {
         [Test]
+        public void Subtraction_ChangesOnlySelectedChannelAndClampsAtZero()
+        {
+            var model = new RgbCanvasModel(10, 10, 100);
+            var processor = new LocalPaintProcessor(model, 0);
+            processor.Execute(new PaintStrokeCommand(0, 0, 0, 0, 1, PaintChannel.Red, 3));
+            processor.Execute(new PaintStrokeCommand(0, 0, 0, 0, 1, PaintChannel.Green, 5));
+            processor.Execute(new PaintStrokeCommand(0, 0, 0, 0, 1, PaintChannel.Red, -1));
+            Assert.That(model.GetChannel(0, 0, PaintChannel.Red), Is.EqualTo(2));
+            processor.Execute(new PaintStrokeCommand(0, 0, 0, 0, 1, PaintChannel.Red, int.MinValue));
+            Assert.That(model.GetChannel(0, 0, PaintChannel.Red), Is.Zero);
+            Assert.That(model.GetChannel(0, 0, PaintChannel.Green), Is.EqualTo(5));
+        }
+
+        [Test]
         public void Click_AddsExactlyOnceToSelectedChannel()
         {
             var model = new RgbCanvasModel(16, 16);

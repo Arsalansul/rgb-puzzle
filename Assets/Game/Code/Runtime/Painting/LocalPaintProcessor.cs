@@ -42,7 +42,7 @@ namespace RGBPixelCanvas.Painting
             model.ValidatePoint(command.FromX, command.FromY);
             model.ValidatePoint(command.ToX, command.ToY);
             RgbCanvasModel.ValidateChannel(command.Channel);
-            if (command.Size < 1 || command.Amount < 1 || command.Size > Math.Max(model.Width, model.Height))
+            if (command.Size < 1 || command.Amount == 0 || command.Size > Math.Max(model.Width, model.Height))
                 throw new ArgumentOutOfRangeException(nameof(command));
             int low = (command.Size - 1) / 2, high = command.Size / 2;
             int minX = Math.Max(0, Math.Min(command.FromX, command.ToX) - low);

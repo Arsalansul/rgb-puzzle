@@ -12,6 +12,8 @@ namespace RGBPixelCanvas.Input
         [SerializeField] private RectTransform viewport;
         private bool navigationBlocked;
         private int pointerId = int.MinValue;
+        private PointerEventData.InputButton activeButton;
+        public int StrokeDirection { get; private set; } = 1;
         public event Action<Vector2> StrokeStarted;
         public event Action StrokeEnded;
         public Vector2 Position { get; private set; }
@@ -22,17 +24,19 @@ namespace RGBPixelCanvas.Input
         public void OnInitializePotentialDrag(PointerEventData data) => data.useDragThreshold = false;
         public void OnPointerDown(PointerEventData data)
         {
-            if (navigationBlocked || IsHeld || data.button != PointerEventData.InputButton.Left || !ReadPosition(data)) return;
+            if (navigationBlocked || IsHeld || data.button == PointerEventData.InputButton.Middle || !ReadPosition(data)) return;
             pointerId = data.pointerId;
+            activeButton = data.button;
+            StrokeDirection = activeButton == PointerEventData.InputButton.Right ? -1 : 1;
             StrokeStarted?.Invoke(Position);
         }
         public void OnDrag(PointerEventData data)
         {
-            if (data.pointerId == pointerId) ReadPosition(data);
+            if (data.pointerId == pointerId && data.button == activeButton) ReadPosition(data);
         }
         public void OnPointerUp(PointerEventData data)
         {
-            if (data.pointerId == pointerId) { ReadPosition(data); CancelStroke(); }
+            if (data.pointerId == pointerId && data.button == activeButton) { ReadPosition(data); CancelStroke(); }
         }
         public void OnPointerExit(PointerEventData data)
         {

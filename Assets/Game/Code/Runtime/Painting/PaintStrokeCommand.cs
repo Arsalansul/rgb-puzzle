@@ -10,7 +10,7 @@ namespace RGBPixelCanvas.Painting
         public PaintStrokeCommand(int fromX, int fromY, int toX, int toY,
             int size, PaintChannel channel, int amount)
         {
-            if (size < 1 || amount < 1) throw new ArgumentOutOfRangeException(nameof(size));
+            if (size < 1 || amount == 0) throw new ArgumentOutOfRangeException(nameof(size));
             RgbCanvasModel.ValidateChannel(channel);
             FromX = fromX; FromY = fromY; ToX = toX; ToY = toY;
             Size = size; Channel = channel; Amount = amount;

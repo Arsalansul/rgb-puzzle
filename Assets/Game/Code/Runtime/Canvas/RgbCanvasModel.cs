@@ -43,7 +43,7 @@ namespace RGBPixelCanvas.Canvas
         internal bool Add(int x, int y, PaintChannel channel, int amount)
         {
             int index = (y * Width + x) * 3 + (int)channel;
-            ushort next = (ushort)Math.Min(Maximum, (long)channels[index] + amount);
+            ushort next = (ushort)Math.Max(0, Math.Min(Maximum, (long)channels[index] + amount));
             if (next == channels[index]) return false;
             channels[index] = next;
             return true;

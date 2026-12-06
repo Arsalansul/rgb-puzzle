@@ -23,9 +23,9 @@ namespace RGBPixelCanvas.UI
                 enabled = false;
                 return;
             }
-            model = new RgbCanvasModel(settings.CanvasSize, settings.CanvasSize);
+            model = new RgbCanvasModel(settings.CanvasSize, settings.CanvasSize, 100);
             processor = new LocalPaintProcessor(model, settings.UndoLimit);
-            canvasView.Initialize(model, processor, settings.UnderpaintingBrightness);
+            canvasView.Initialize(model, processor);
         }
         private void OnEnable()
         {

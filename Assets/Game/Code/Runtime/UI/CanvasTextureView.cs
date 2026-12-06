@@ -18,7 +18,6 @@ namespace RGBPixelCanvas.UI
         private RgbCanvasModel model;
         private IPaintCommandProcessor processor;
         private PixelRegion dirty;
-        private float ghostBrightness;
         private bool partialUpload;
         public bool IsReady => model != null;
         public int Width => model?.Width ?? 0;
@@ -29,17 +28,17 @@ namespace RGBPixelCanvas.UI
             model.ValidatePoint(x, y);
             return reference[y * model.Width + x];
         }
-        public Color32 GetDisplayedColor(int x, int y)
+        public Color GetDisplayedColor(int x, int y)
         {
             model.ValidatePoint(x, y);
             return RenderPixel(y * model.Width + x);
         }
 
-        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, float underpainting)
+        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands)
         {
             image = GetComponent<RawImage>();
             source = image.texture; sourceUv = image.uvRect;
-            model = canvas; processor = commands; ghostBrightness = underpainting;
+            model = canvas; processor = commands;
             reference = ReadReference(source, sourceUv, model.Width, model.Height);
             texture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
                 { name = "Restoration Canvas", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
@@ -89,18 +88,13 @@ namespace RGBPixelCanvas.UI
             dirty = default;
         }
 
-        private Color32 RenderPixel(int index)
+        private Color RenderPixel(int index)
         {
             var channels = model.Channels;
             float r = channels[index * 3] / (float)model.Maximum;
             float g = channels[index * 3 + 1] / (float)model.Maximum;
             float b = channels[index * 3 + 2] / (float)model.Maximum;
-            Color32 target = reference[index];
-            float ghost = (target.r * .2126f + target.g * .7152f + target.b * .0722f)
-                * ghostBrightness * (1 - Mathf.Max(r, Mathf.Max(g, b)));
-            return new Color32((byte)Mathf.Clamp(ghost + target.r * r, 0, 255),
-                (byte)Mathf.Clamp(ghost + target.g * g, 0, 255),
-                (byte)Mathf.Clamp(ghost + target.b * b, 0, 255), 255);
+            return new Color(r, g, b, 1);
         }
 
         private static Color32[] ReadReference(Texture source, Rect uv, int width, int height)

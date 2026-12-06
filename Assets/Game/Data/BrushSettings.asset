@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e753db1fad7ae7d4ab2cb239e09528ae, type: 3}
   m_Name: BrushSettings
   m_EditorClassIdentifier: RGBPixelCanvas.Game::RGBPixelCanvas.Painting.BrushSettings
-  canvasSize: 1000
+  canvasSize: 10
   pixelSize: 1
-  amount: 2400
-  impactsPerSecond: 1
+  amount: 1
+  impactsPerSecond: 10
   undoLimit: 4
-  underpaintingBrightness: 0.22
+  underpaintingBrightness: 0

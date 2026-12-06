@@ -13,7 +13,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private TMP_Text label;
         [SerializeField] private Image currentSwatch, targetSwatch;
         private int lastX = -1, lastY = -1;
-        private Color32 lastCurrent, lastTarget;
+        private Color lastCurrent, lastTarget;
         private RectTransform[] edges;
 
         private void Awake() => edges = highlight.GetComponentsInChildren<RectTransform>(true);
@@ -43,7 +43,7 @@ namespace RGBPixelCanvas.UI
             position.x = Mathf.Clamp(position.x, parent.rect.xMin, parent.rect.xMax - tooltip.rect.width);
             position.y = Mathf.Clamp(position.y, parent.rect.yMin + tooltip.rect.height, parent.rect.yMax);
             tooltip.anchoredPosition = position;
-            Color32 current = textureView.GetDisplayedColor(x, y), target = textureView.GetTargetColor(x, y);
+            Color current = textureView.GetDisplayedColor(x, y), target = textureView.GetTargetColor(x, y);
             if (x != lastX || y != lastY || !current.Equals(lastCurrent) || !target.Equals(lastTarget))
             {
                 label.text = $"PIXEL {x}, {y}\nNOW  {FormatRgb(current)}\nGOAL {FormatRgb(target)}";
@@ -52,10 +52,10 @@ namespace RGBPixelCanvas.UI
             }
         }
 
-        private static string FormatRgb(Color32 color)
+        private static string FormatRgb(Color color)
         {
             return string.Format(CultureInfo.InvariantCulture, "{0:0.##},{1:0.##},{2:0.##}",
-                color.r / 255f, color.g / 255f, color.b / 255f);
+                color.r, color.g, color.b);
         }
 
         private void Hide()

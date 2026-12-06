@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BrushSettings
   m_EditorClassIdentifier: RGBPixelCanvas.Game::RGBPixelCanvas.Painting.BrushSettings
   canvasSize: 1000
-  radius: 32
+  pixelSize: 1
   amount: 2400
   impactsPerSecond: 1
   undoLimit: 4

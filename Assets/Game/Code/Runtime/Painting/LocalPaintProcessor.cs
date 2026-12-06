@@ -11,12 +11,15 @@ namespace RGBPixelCanvas.Painting
         private readonly List<ushort[]> history = new List<ushort[]>();
         private ushort[] beforeStroke;
         private bool strokeChanged;
+        private readonly uint[] visited;
+        private uint generation;
         public event Action<PixelRegion> Changed;
         public bool CanUndo => history.Count > 0;
         public LocalPaintProcessor(RgbCanvasModel model, int undoLimit)
         {
             this.model = model ?? throw new ArgumentNullException(nameof(model));
             this.undoLimit = Math.Max(0, undoLimit);
+            visited = new uint[model.Width * model.Height];
         }
         public void BeginStroke()
         {
@@ -39,25 +42,34 @@ namespace RGBPixelCanvas.Painting
             model.ValidatePoint(command.FromX, command.FromY);
             model.ValidatePoint(command.ToX, command.ToY);
             RgbCanvasModel.ValidateChannel(command.Channel);
-            if (command.Radius < 1 || command.Amount < 1 || command.Radius > Math.Max(model.Width, model.Height))
+            if (command.Size < 1 || command.Amount < 1 || command.Size > Math.Max(model.Width, model.Height))
                 throw new ArgumentOutOfRangeException(nameof(command));
-            int minX = Math.Max(0, Math.Min(command.FromX, command.ToX) - command.Radius);
-            int minY = Math.Max(0, Math.Min(command.FromY, command.ToY) - command.Radius);
-            int maxX = Math.Min(model.Width - 1, Math.Max(command.FromX, command.ToX) + command.Radius);
-            int maxY = Math.Min(model.Height - 1, Math.Max(command.FromY, command.ToY) + command.Radius);
-            double dx = command.ToX - command.FromX, dy = command.ToY - command.FromY;
-            double lengthSquared = dx * dx + dy * dy;
-            double radiusSquared = (double)command.Radius * command.Radius;
+            int low = (command.Size - 1) / 2, high = command.Size / 2;
+            int minX = Math.Max(0, Math.Min(command.FromX, command.ToX) - low);
+            int minY = Math.Max(0, Math.Min(command.FromY, command.ToY) - low);
+            int maxX = Math.Min(model.Width - 1, Math.Max(command.FromX, command.ToX) + high);
+            int maxY = Math.Min(model.Height - 1, Math.Max(command.FromY, command.ToY) + high);
+            if (++generation == 0) { Array.Clear(visited, 0, visited.Length); generation = 1; }
+            int cx = command.FromX, cy = command.FromY;
+            int dx = Math.Abs(command.ToX - cx), dy = -Math.Abs(command.ToY - cy);
+            int sx = cx < command.ToX ? 1 : -1, sy = cy < command.ToY ? 1 : -1;
+            int error = dx + dy;
             bool changed = false;
-            // A swept disk paints each pixel once, including a stationary click.
-            for (int y = minY; y <= maxY; y++)
-            for (int x = minX; x <= maxX; x++)
+            // Bresenham pixel path + square stamps. Overlap within one command never adds twice.
+            while (true)
             {
-                double t = lengthSquared == 0 ? 0 : Math.Max(0, Math.Min(1,
-                    ((x - command.FromX) * dx + (y - command.FromY) * dy) / lengthSquared));
-                double px = x - command.FromX - t * dx, py = y - command.FromY - t * dy;
-                if (px * px + py * py <= radiusSquared)
+                for (int y = Math.Max(0, cy - low); y <= Math.Min(model.Height - 1, cy + high); y++)
+                for (int x = Math.Max(0, cx - low); x <= Math.Min(model.Width - 1, cx + high); x++)
+                {
+                    int index = y * model.Width + x;
+                    if (visited[index] == generation) continue;
+                    visited[index] = generation;
                     changed |= model.Add(x, y, command.Channel, command.Amount);
+                }
+                if (cx == command.ToX && cy == command.ToY) break;
+                int twice = 2 * error;
+                if (twice >= dy) { error += dy; cx += sx; }
+                if (twice <= dx) { error += dx; cy += sy; }
             }
             if (!changed) return;
             strokeChanged = true;

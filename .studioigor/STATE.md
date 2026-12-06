@@ -2,10 +2,10 @@
 
 PROJECT: rgb-pixel-canvas
 PHASE: 4 — Environment
-UPDATED: 2026-12-07 00:19
+UPDATED: 2026-12-07 05:40
 
 ## Now
-User playtest in BrushGym: brush feel and visual feedback. No new mechanics until feedback.
+User playtest: wheel zoom, MMB pan, precise 1px painting and colour hint. Touch gesture adapter remains future platform work; no mobile gesture implementation claimed.
 
 ## Open questions
 - none
@@ -18,3 +18,4 @@ User playtest in BrushGym: brush feel and visual feedback. No new mechanics unti
 | 2026-12-05 15:45 | 2 — Style | Фаза 2 завершена: 3 направления, 22 референса, board style-r1 и art bible; выбран стиль полуночной мастерской. | Фаза 3: зафиксировать предопределённый стек Unity 2D и платформы Windows/Android на основе свежей проверки. |
 | 2026-12-05 15:46 | 3 — Platform and engine | Фаза 3 завершена: Unity 6000.3.28f1/C#/2D и Windows+Android закреплены; архитектурные и performance budgets записаны. | Фаза 4: проверить Unity Editor/CLI/license/modules/Pipeline, настроить проверяемые RUN/TEST/BUILD/CAPTURE/EDITOR. |
 | 2026-12-07 00:19 | 4 — Environment | Canvas brush refactor verified: MVP presenter, command processor, independent RGB model, ScriptableObject settings. 9/9 EditMode tests passed; PlayMode Canvas raycast, click, hold, RGB switch and stroke Undo passed. Unity console: zero errors/warnings. Preserved current radius 32 and 1 impact/sec. | User playtest in BrushGym: brush feel and visual feedback. No new mechanics until feedback. |
+| 2026-12-07 05:40 | 4 — Environment | Implemented pure CanvasViewport model, Input Actions adapter, clipped navigation, square rasterization and pixel hover tooltip. 19/19 EditMode tests passed. Runtime action/zoom/pan/paint/Undo checks passed; physical wheel and tooltip visually checked. Final console zero errors/warnings; Play Mode and temporary background overrides stopped. | User playtest: wheel zoom, MMB pan, precise 1px painting and colour hint. Touch gesture adapter remains future platform work; no mobile gesture implementation claimed. |

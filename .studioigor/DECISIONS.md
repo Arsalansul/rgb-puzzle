@@ -19,3 +19,4 @@ decision is not deleted: a new line says "replaces #N".
 | 11 | 2026-12-05 | 2 | Стиль зафиксирован: Полуночная мастерская реставратора | — | agent | Пользователь делегировал выбор; готовый концепт полностью поддерживает направление, а референсы подтвердили читаемость и достижимость |
 | 12 | 2026-12-05 | 3 | Платформы: Windows и Android сначала; iOS, macOS, Linux и WebGL потенциально позже | — | user | Прямо задано в исходном задании |
 | 13 | 2026-12-05 | 3 | Движок: существующий Unity 6000.3.28f1, C#, 2D; без обновления версии | Unity 6000.3.28f1; Godot 4; Defold | user | Прямо задано; исследование подтвердило поддержку Windows/Android и отсутствие причины мигрировать |
+| 14 | 2026-12-07 | 4 | Use cursor-anchored Canvas viewport zoom and MMB pan through Input Actions; use 1x1 square pixel brush and hover current/target colour. | — | user | User requested wheel zoom, middle-button capture, reusable New Input System controls and pixel-level painting. |

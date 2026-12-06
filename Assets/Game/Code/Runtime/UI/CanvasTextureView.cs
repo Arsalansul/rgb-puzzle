@@ -20,6 +20,20 @@ namespace RGBPixelCanvas.UI
         private PixelRegion dirty;
         private float ghostBrightness;
         private bool partialUpload;
+        public bool IsReady => model != null;
+        public int Width => model?.Width ?? 0;
+        public int Height => model?.Height ?? 0;
+
+        public Color32 GetTargetColor(int x, int y)
+        {
+            model.ValidatePoint(x, y);
+            return reference[y * model.Width + x];
+        }
+        public Color32 GetDisplayedColor(int x, int y)
+        {
+            model.ValidatePoint(x, y);
+            return RenderPixel(y * model.Width + x);
+        }
 
         public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, float underpainting)
         {

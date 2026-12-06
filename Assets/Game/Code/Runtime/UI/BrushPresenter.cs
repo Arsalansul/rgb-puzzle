@@ -15,7 +15,7 @@ namespace RGBPixelCanvas.UI
         private readonly BrushSettings settings;
         private readonly PaintCadence cadence;
         private Vector2Int previous;
-        private int pathVersion, sizeIndex = 1;
+        private int pathVersion;
         private bool drawing;
         private PaintChannel channel = PaintChannel.Blue;
         public BrushPresenter(RgbCanvasModel model, IPaintCommandProcessor processor,
@@ -27,7 +27,6 @@ namespace RGBPixelCanvas.UI
             input.StrokeStarted += Begin;
             input.StrokeEnded += End;
             palette.ChannelRequested += SelectChannel;
-            palette.SizeRequested += ChangeSize;
             palette.UndoRequested += Undo;
             RefreshPalette();
         }
@@ -57,8 +56,7 @@ namespace RGBPixelCanvas.UI
             Mathf.Clamp((int)(normalized.y * model.Height), 0, model.Height - 1));
         private void Paint(Vector2Int from, Vector2Int to)
         {
-            int radius = Mathf.Max(1, settings.Radius * (sizeIndex + 1) / 2);
-            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, radius, channel, settings.Amount));
+            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, settings.Amount));
         }
         private void End()
         {
@@ -70,17 +68,15 @@ namespace RGBPixelCanvas.UI
         }
         private void SelectChannel(PaintChannel value)
         { input.CancelStroke(); channel = value; RefreshPalette(); }
-        private void ChangeSize()
-        { input.CancelStroke(); sizeIndex = (sizeIndex + 1) % 3; RefreshPalette(); }
         private void Undo()
         { input.CancelStroke(); processor.Undo(); RefreshPalette(); }
-        private void RefreshPalette() => palette.Show(channel, processor.CanUndo, sizeIndex);
+        private void RefreshPalette() => palette.Show(channel, processor.CanUndo);
         public void Dispose()
         {
             End();
             input.StrokeStarted -= Begin; input.StrokeEnded -= End;
             palette.ChannelRequested -= SelectChannel;
-            palette.SizeRequested -= ChangeSize; palette.UndoRequested -= Undo;
+            palette.UndoRequested -= Undo;
         }
     }
 }

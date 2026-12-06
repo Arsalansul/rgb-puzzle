@@ -1,0 +1,18 @@
+{
+  "name": "CanvasNavigation",
+  "maps": [{
+    "name": "Canvas",
+    "id": "b15827b1-d149-41db-8f53-265fabfc6b6b",
+    "actions": [
+      { "name": "Point", "type": "Value", "id": "4b2d8d27-6860-40b5-911d-6ff44fece1cc", "expectedControlType": "Vector2", "initialStateCheck": true },
+      { "name": "Zoom", "type": "Value", "id": "f099192f-d29a-42ba-95af-4948ac4c1335", "expectedControlType": "Axis" },
+      { "name": "Pan", "type": "Button", "id": "a389765e-2fb6-4ad0-93d6-42899fbb689f", "expectedControlType": "Button" }
+    ],
+    "bindings": [
+      { "id": "9818cb29-b947-46aa-8d46-326ab96eff92", "path": "<Pointer>/position", "action": "Point" },
+      { "id": "c2fbf13c-560c-4c65-9854-06682fdb2648", "path": "<Mouse>/scroll/y", "action": "Zoom" },
+      { "id": "52cc0ae5-dc8b-4c71-8a69-59831091075c", "path": "<Mouse>/middleButton", "action": "Pan" }
+    ]
+  }],
+  "controlSchemes": []
+}

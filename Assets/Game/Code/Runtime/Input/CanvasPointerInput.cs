@@ -9,6 +9,8 @@ namespace RGBPixelCanvas.Input
         IDragHandler, IInitializePotentialDragHandler, IPointerExitHandler, IPointerEnterHandler
     {
         private RectTransform surface;
+        [SerializeField] private RectTransform viewport;
+        private bool navigationBlocked;
         private int pointerId = int.MinValue;
         public event Action<Vector2> StrokeStarted;
         public event Action StrokeEnded;
@@ -20,7 +22,7 @@ namespace RGBPixelCanvas.Input
         public void OnInitializePotentialDrag(PointerEventData data) => data.useDragThreshold = false;
         public void OnPointerDown(PointerEventData data)
         {
-            if (IsHeld || data.button != PointerEventData.InputButton.Left || !ReadPosition(data)) return;
+            if (navigationBlocked || IsHeld || data.button != PointerEventData.InputButton.Left || !ReadPosition(data)) return;
             pointerId = data.pointerId;
             StrokeStarted?.Invoke(Position);
         }
@@ -42,16 +44,25 @@ namespace RGBPixelCanvas.Input
             if (data.pointerId == pointerId) { ReadPosition(data); PathVersion++; }
         }
         private bool ReadPosition(PointerEventData data)
+            => UpdateScreenPosition(data.position, data.pressEventCamera);
+
+        public bool UpdateScreenPosition(Vector2 screen, Camera eventCamera = null)
         {
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(surface, data.position,
-                data.pressEventCamera, out var point)) return false;
+            if (!surface) surface = (RectTransform)transform;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(surface, screen,
+                eventCamera, out var point)) return false;
             var rect = surface.rect;
-            bool inside = rect.Contains(point);
+            bool inside = rect.Contains(point) && (!viewport || RectTransformUtility.RectangleContainsScreenPoint(viewport, screen, eventCamera));
             if (inside != IsInside) PathVersion++;
             IsInside = inside;
             if (!inside) return false;
             Position = new Vector2((point.x - rect.xMin) / rect.width, (point.y - rect.yMin) / rect.height);
             return true;
+        }
+        public void SetNavigationBlocked(bool blocked)
+        {
+            navigationBlocked = blocked;
+            if (blocked) CancelStroke();
         }
         public void CancelStroke()
         {

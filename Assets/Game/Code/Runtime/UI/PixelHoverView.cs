@@ -1,4 +1,5 @@
 using TMPro;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,11 +46,18 @@ namespace RGBPixelCanvas.UI
             Color32 current = textureView.GetDisplayedColor(x, y), target = textureView.GetTargetColor(x, y);
             if (x != lastX || y != lastY || !current.Equals(lastCurrent) || !target.Equals(lastTarget))
             {
-                label.text = $"PIXEL {x}, {y}\nNOW  #{current.r:X2}{current.g:X2}{current.b:X2}\nGOAL #{target.r:X2}{target.g:X2}{target.b:X2}";
+                label.text = $"PIXEL {x}, {y}\nNOW  {FormatRgb(current)}\nGOAL {FormatRgb(target)}";
                 currentSwatch.color = current; targetSwatch.color = target;
                 lastX = x; lastY = y; lastCurrent = current; lastTarget = target;
             }
         }
+
+        private static string FormatRgb(Color32 color)
+        {
+            return string.Format(CultureInfo.InvariantCulture, "{0:0.##},{1:0.##},{2:0.##}",
+                color.r / 255f, color.g / 255f, color.b / 255f);
+        }
+
         private void Hide()
         {
             if (highlight) highlight.gameObject.SetActive(false);

@@ -14,6 +14,15 @@ namespace RGBPixelCanvas.UI
         private Texture source;
         private Rect sourceUv;
         private Texture2D texture, tile;
+        private Texture2D referenceTexture;
+        public Texture2D ReferenceTexture => referenceTexture;
+        public bool IsShowingReference { get; private set; }
+        public void ShowReference(bool show)
+        {
+            if (!IsReady) return;
+            IsShowingReference = show;
+            image.texture = show ? referenceTexture : texture;
+        }
         private Color32[] reference;
         private RgbCanvasModel model;
         private IPaintCommandProcessor processor;
@@ -40,6 +49,10 @@ namespace RGBPixelCanvas.UI
             source = image.texture; sourceUv = image.uvRect;
             model = canvas; processor = commands;
             reference = ReadReference(source, sourceUv, model.Width, model.Height);
+            referenceTexture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
+                { name = "Target reference", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            referenceTexture.SetPixels32(reference);
+            referenceTexture.Apply(false, true);
             texture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
                 { name = "Restoration Canvas", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             partialUpload = (SystemInfo.copyTextureSupport & CopyTextureSupport.Basic) != 0;
@@ -121,10 +134,12 @@ namespace RGBPixelCanvas.UI
         public void Release()
         {
             if (processor != null) processor.Changed -= MarkDirty;
-            if (image != null && image.texture == texture)
+            if (image != null && (image.texture == texture || image.texture == referenceTexture))
             { image.texture = source; image.uvRect = sourceUv; }
             if (texture != null) Destroy(texture);
             if (tile != null) Destroy(tile);
+            if (referenceTexture != null) Destroy(referenceTexture);
+            referenceTexture = null; IsShowingReference = false;
             texture = null; tile = null; reference = null; model = null; processor = null;
         }
         private void OnDestroy() => Release();

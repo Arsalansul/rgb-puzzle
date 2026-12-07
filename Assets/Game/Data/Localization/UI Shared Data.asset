@@ -71,6 +71,10 @@ MonoBehaviour:
     m_Key: save.error
     m_Metadata:
       m_Items: []
+  - m_Id: 114282451038208
+    m_Key: settings.sounds
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

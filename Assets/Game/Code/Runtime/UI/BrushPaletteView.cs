@@ -10,6 +10,9 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private Button redButton, greenButton, blueButton;
         [SerializeField] private RGBPixelCanvas.Input.CanvasNavigationInput keyboardInput;
         public event Action<PaintChannel> ChannelRequested;
+        public event Action<PaintChannel> ChannelChanged;
+        private PaintChannel shownChannel;
+        private bool hasShownChannel;
         public bool IsConfigured => redButton && greenButton && blueButton;
         private void OnEnable()
         {
@@ -33,9 +36,13 @@ namespace RGBPixelCanvas.UI
         private void SelectBlue() => ChannelRequested?.Invoke(PaintChannel.Blue);
         public void Show(PaintChannel selected)
         {
+            bool changed = hasShownChannel && shownChannel != selected;
+            shownChannel = selected;
+            hasShownChannel = true;
             SetSelected(redButton, selected == PaintChannel.Red);
             SetSelected(greenButton, selected == PaintChannel.Green);
             SetSelected(blueButton, selected == PaintChannel.Blue);
+            if (changed) ChannelChanged?.Invoke(selected);
         }
         private static void SetSelected(Button button, bool selected)
         {

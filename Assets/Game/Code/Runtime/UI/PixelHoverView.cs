@@ -2,6 +2,7 @@ using TMPro;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
 
 namespace RGBPixelCanvas.UI
 {
@@ -15,6 +16,10 @@ namespace RGBPixelCanvas.UI
         private int lastX = -1, lastY = -1;
         private Color lastCurrent, lastTarget;
         private RectTransform[] edges;
+        private readonly LocalizedString tooltipText = new LocalizedString("UI", "pixel.tooltip");
+        private string template;
+        private void OnEnable() => tooltipText.StringChanged += OnTemplateChanged;
+        private void OnTemplateChanged(string value) { template = value; lastX = -1; }
 
         private void Awake() => edges = highlight.GetComponentsInChildren<RectTransform>(true);
 
@@ -46,7 +51,8 @@ namespace RGBPixelCanvas.UI
             Color current = textureView.GetDisplayedColor(x, y), target = textureView.GetTargetColor(x, y);
             if (x != lastX || y != lastY || !current.Equals(lastCurrent) || !target.Equals(lastTarget))
             {
-                label.text = $"PIXEL {x}, {y}\nNOW  {FormatRgb(current)}\nGOAL {FormatRgb(target)}";
+                label.text = string.IsNullOrEmpty(template) ? string.Empty :
+                    string.Format(CultureInfo.InvariantCulture, template, x, y, FormatRgb(current), FormatRgb(target));
                 currentSwatch.color = current; targetSwatch.color = target;
                 lastX = x; lastY = y; lastCurrent = current; lastTarget = target;
             }
@@ -63,6 +69,6 @@ namespace RGBPixelCanvas.UI
             if (highlight) highlight.gameObject.SetActive(false);
             if (tooltip) tooltip.gameObject.SetActive(false);
         }
-        private void OnDisable() => Hide();
+        private void OnDisable() { tooltipText.StringChanged -= OnTemplateChanged; Hide(); }
     }
 }

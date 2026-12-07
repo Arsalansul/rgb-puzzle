@@ -12,6 +12,12 @@ namespace RGBPixelCanvas.Input
         [SerializeField] private RectTransform viewport;
         private bool navigationBlocked;
         private bool previewBlocked;
+        private bool modalBlocked;
+        public void SetModalBlocked(bool blocked)
+        {
+            modalBlocked = blocked;
+            if (blocked) CancelStroke();
+        }
         public void SetPreviewBlocked(bool blocked)
         {
             previewBlocked = blocked;
@@ -30,7 +36,7 @@ namespace RGBPixelCanvas.Input
         public void OnInitializePotentialDrag(PointerEventData data) => data.useDragThreshold = false;
         public void OnPointerDown(PointerEventData data)
         {
-            if (navigationBlocked || previewBlocked || IsHeld || data.button == PointerEventData.InputButton.Middle || !ReadPosition(data)) return;
+            if (navigationBlocked || previewBlocked || modalBlocked || IsHeld || data.button == PointerEventData.InputButton.Middle || !ReadPosition(data)) return;
             pointerId = data.pointerId;
             activeButton = data.button;
             StrokeDirection = activeButton == PointerEventData.InputButton.Right ? -1 : 1;

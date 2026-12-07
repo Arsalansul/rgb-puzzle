@@ -1,6 +1,6 @@
 {
   "name": "RGBPixelCanvas.Game",
   "rootNamespace": "RGBPixelCanvas",
-  "references": ["Unity.InputSystem", "Unity.ugui", "Unity.Collections", "Unity.TextMeshPro"],
+  "references": ["Unity.InputSystem", "Unity.ugui", "Unity.Collections", "Unity.TextMeshPro", "Unity.Localization", "Unity.ResourceManager"],
   "autoReferenced": true
 }

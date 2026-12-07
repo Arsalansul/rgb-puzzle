@@ -8,6 +8,7 @@ namespace RGBPixelCanvas.UI
     public sealed class BrushPaletteView : MonoBehaviour
     {
         [SerializeField] private Button redButton, greenButton, blueButton;
+        [SerializeField] private RGBPixelCanvas.Input.CanvasNavigationInput keyboardInput;
         public event Action<PaintChannel> ChannelRequested;
         public bool IsConfigured => redButton && greenButton && blueButton;
         private void OnEnable()
@@ -16,6 +17,7 @@ namespace RGBPixelCanvas.UI
             redButton.onClick.AddListener(SelectRed);
             greenButton.onClick.AddListener(SelectGreen);
             blueButton.onClick.AddListener(SelectBlue);
+            if (keyboardInput) keyboardInput.ChannelRequested += RequestChannel;
         }
         private void OnDisable()
         {
@@ -23,7 +25,9 @@ namespace RGBPixelCanvas.UI
             redButton.onClick.RemoveListener(SelectRed);
             greenButton.onClick.RemoveListener(SelectGreen);
             blueButton.onClick.RemoveListener(SelectBlue);
+            if (keyboardInput) keyboardInput.ChannelRequested -= RequestChannel;
         }
+        private void RequestChannel(PaintChannel channel) => ChannelRequested?.Invoke(channel);
         private void SelectRed() => ChannelRequested?.Invoke(PaintChannel.Red);
         private void SelectGreen() => ChannelRequested?.Invoke(PaintChannel.Green);
         private void SelectBlue() => ChannelRequested?.Invoke(PaintChannel.Blue);

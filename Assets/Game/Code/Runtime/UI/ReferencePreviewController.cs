@@ -11,11 +11,18 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private CanvasPointerInput paintInput;
         [SerializeField] private CanvasTextureView canvasView;
         [SerializeField] private RawImage referenceImage;
+        private Vector2 previewBounds;
+        private void Awake() => previewBounds = referenceImage.rectTransform.sizeDelta;
 
         private void Update()
         {
             if (!canvasView.IsReady) return;
-            referenceImage.texture = canvasView.ReferenceTexture;
+            if (referenceImage.texture != canvasView.ReferenceTexture)
+            {
+                referenceImage.texture = canvasView.ReferenceTexture;
+                float scale = Mathf.Min(previewBounds.x / canvasView.Width, previewBounds.y / canvasView.Height);
+                referenceImage.rectTransform.sizeDelta = new Vector2(canvasView.Width * scale, canvasView.Height * scale);
+            }
             SetPreview(input.PreviewHeld);
         }
 

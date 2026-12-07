@@ -14,6 +14,15 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private TMP_Text status;
         private readonly LocalizedString saveError = new LocalizedString("UI", "save.error");
         private bool loading;
+        public void Quit()
+        {
+            PlayerPrefs.Save();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
         private void OnEnable()
         {
             newGameButton.onClick.AddListener(NewGame);
@@ -36,8 +45,9 @@ namespace RGBPixelCanvas.UI
             if (ProgressRepository.Local.TryLoad(out var progress)) Launch(progress);
             else { continueButton.interactable = false; status.text = saveError.GetLocalizedString(); }
         }
-        private void Launch(GameProgress progress)
+        public void Launch(GameProgress progress)
         {
+            if (loading) return;
             try { ProgressRepository.Local.Save(progress); }
             catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
             { status.text = saveError.GetLocalizedString(); return; }

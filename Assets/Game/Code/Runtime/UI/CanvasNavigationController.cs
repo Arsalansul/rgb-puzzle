@@ -21,6 +21,19 @@ namespace RGBPixelCanvas.UI
         public ICanvasNavigationInput Input => input;
 
         private void Awake() => state = new CanvasViewport(maximumZoom);
+        private void Start()
+        {
+            var view = content.GetComponent<CanvasTextureView>();
+            if (!view || !view.IsReady) return;
+            UnityEngine.Canvas.ForceUpdateCanvases();
+            float scale = Mathf.Min(viewport.rect.width / view.Width, viewport.rect.height / view.Height);
+            var size = new Vector2(view.Width * scale, view.Height * scale);
+            viewport.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+            viewport.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
+            content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+            content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
+            Apply();
+        }
         private void Update() => ProcessInput(input);
 
         public void ProcessInput(ICanvasNavigationInput source)

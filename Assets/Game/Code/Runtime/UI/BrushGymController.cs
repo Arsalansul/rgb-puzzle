@@ -32,7 +32,7 @@ namespace RGBPixelCanvas.UI
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
             processor = new LocalPaintProcessor(model, settings.UndoLimit);
-            canvasView.Initialize(model, processor, progress.reference);
+            canvasView.Initialize(model, processor, progress.Puzzle.DisplayColors());
             processor.Changed += MarkDirty;
             dirty = true;
             SaveProgress();

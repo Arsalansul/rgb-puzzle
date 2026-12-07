@@ -11,14 +11,14 @@ namespace RGBPixelCanvas.Tests
         private string directory;
         [SetUp] public void SetUp() => directory = Path.Combine(Path.GetTempPath(), "rgb-save-test-" + Guid.NewGuid());
         [TearDown] public void TearDown() { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
-        private GameProgress Sample() => new GameProgress { width = 1, height = 1, reference = new[] { new Color32(12, 34, 56, 255) }, channels = new[] { 1, 50, 100 } };
+        private GameProgress Sample() => new GameProgress(new PuzzleDefinition(1, 1, new byte[] { 12, 34, 56 })) { channels = new[] { 1, 50, 100 } };
         [Test] public void RoundTripPreservesTargetAndAllChannels()
         {
             var repository = new ProgressRepository(Path.Combine(directory, "save.json"));
             repository.Save(Sample());
             Assert.That(repository.TryLoad(out var result), Is.True);
             Assert.That(result.channels, Is.EqualTo(new[] { 1, 50, 100 }));
-            Assert.That(result.reference[0], Is.EqualTo(new Color32(12, 34, 56, 255)));
+            Assert.That(result.Puzzle.Target.ToArray(), Is.EqualTo(new byte[] { 12, 34, 56 }));
             Assert.That(result.CreateModel().Maximum, Is.EqualTo(100));
         }
         [Test] public void CorruptPrimaryRecoversPreviousValidSave()

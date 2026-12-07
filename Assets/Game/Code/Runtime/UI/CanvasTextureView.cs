@@ -23,7 +23,7 @@ namespace RGBPixelCanvas.UI
             IsShowingReference = show;
             image.texture = show ? referenceTexture : texture;
         }
-        private Color32[] reference;
+        private Color[] reference;
         private RgbCanvasModel model;
         private IPaintCommandProcessor processor;
         private PixelRegion dirty;
@@ -32,7 +32,7 @@ namespace RGBPixelCanvas.UI
         public int Width => model?.Width ?? 0;
         public int Height => model?.Height ?? 0;
 
-        public Color32 GetTargetColor(int x, int y)
+        public Color GetTargetColor(int x, int y)
         {
             model.ValidatePoint(x, y);
             return reference[y * model.Width + x];
@@ -43,15 +43,16 @@ namespace RGBPixelCanvas.UI
             return RenderPixel(y * model.Width + x);
         }
 
-        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, Color32[] target = null)
+        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, Color[] target = null)
         {
             image = GetComponent<RawImage>();
             source = image.texture; sourceUv = image.uvRect;
             model = canvas; processor = commands;
-            reference = target != null ? (Color32[])target.Clone() : ReadReference(source, sourceUv, model.Width, model.Height);
+            reference = target != null ? (Color[])target.Clone() : PuzzleDefinition.FromColors(model.Width, model.Height,
+                ReadReference(source, sourceUv, model.Width, model.Height)).DisplayColors();
             referenceTexture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
                 { name = "Target reference", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            referenceTexture.SetPixels32(reference);
+            referenceTexture.SetPixels(reference);
             referenceTexture.Apply(false, true);
             texture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
                 { name = "Restoration Canvas", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };

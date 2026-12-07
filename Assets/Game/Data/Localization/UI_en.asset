@@ -82,6 +82,87 @@ MonoBehaviour:
     m_Localized: Sounds
     m_Metadata:
       m_Items: []
+  - m_Id: 211450042118144
+    m_Localized: From image
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004224
+    m_Localized: CREATE A PUZZLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004225
+    m_Localized: Choose file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004226
+    m_Localized: Load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004227
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004228
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004229
+    m_Localized: Width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004230
+    m_Localized: Height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004231
+    m_Localized: Keep image proportions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004232
+    m_Localized: 'Crop: left / right'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004233
+    m_Localized: 'Crop: down / up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004234
+    m_Localized: PREVIEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004235
+    m_Localized: "GRID SIZE \xB7 1\u2013128"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004236
+    m_Localized: "PNG / JPEG \xB7 up to 20 MB and 16 million pixels. Files stay on
+      this device."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004237
+    m_Localized: Choose an image
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004238
+    m_Localized: "{0} \xD7 {1} \xB7 {2} pixels"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004239
+    m_Localized: Cannot open PNG/JPEG. Check the file and its size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004240
+    m_Localized: Each side must be between 1 and 128.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004241
+    m_Localized: On this platform, enter a local file path and press Load.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273587636662272
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

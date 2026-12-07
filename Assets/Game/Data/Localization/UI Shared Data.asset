@@ -75,6 +75,86 @@ MonoBehaviour:
     m_Key: settings.sounds
     m_Metadata:
       m_Items: []
+  - m_Id: 211450042118144
+    m_Key: create.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004224
+    m_Key: create.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004225
+    m_Key: create.browse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004226
+    m_Key: create.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004227
+    m_Key: create.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004228
+    m_Key: create.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004229
+    m_Key: create.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004230
+    m_Key: create.height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004231
+    m_Key: create.aspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004232
+    m_Key: create.cropX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004233
+    m_Key: create.cropY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004234
+    m_Key: create.preview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004235
+    m_Key: create.sizes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004236
+    m_Key: create.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004237
+    m_Key: create.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004238
+    m_Key: create.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004239
+    m_Key: create.error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004240
+    m_Key: create.sizeError
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211450126004241
+    m_Key: create.pathHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273587636662272
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

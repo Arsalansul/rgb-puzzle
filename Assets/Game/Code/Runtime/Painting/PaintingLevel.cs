@@ -9,12 +9,8 @@ namespace RGBPixelCanvas.Painting
         [SerializeField] private Texture reference;
         [SerializeField] private Rect referenceUv = new Rect(0, 0, 1, 1);
         [SerializeField, Range(1, 2048)] private int width = 10, height = 10;
-        public GameProgress CreateNew() => new GameProgress
-        {
-            width = width, height = height,
-            reference = CanvasTextureView.ReadReference(reference, referenceUv, width, height),
-            channels = new int[width * height * 3]
-        };
+        public GameProgress CreateNew() => new GameProgress(PuzzleDefinition.FromColors(width, height,
+            CanvasTextureView.ReadReference(reference, referenceUv, width, height)));
     }
 
     public static class GameLaunch

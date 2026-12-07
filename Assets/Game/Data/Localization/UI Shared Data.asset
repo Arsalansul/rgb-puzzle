@@ -55,6 +55,22 @@ MonoBehaviour:
     m_Key: pixel.tooltip
     m_Metadata:
       m_Items: []
+  - m_Id: 101031864561664
+    m_Key: menu.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101031935864832
+    m_Key: menu.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101031935864833
+    m_Key: menu.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101031935864834
+    m_Key: save.error
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

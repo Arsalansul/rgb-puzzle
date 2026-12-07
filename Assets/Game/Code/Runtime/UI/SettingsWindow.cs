@@ -21,7 +21,7 @@ namespace RGBPixelCanvas.UI
 
         private void OnEnable()
         {
-            openButton.onClick.AddListener(Open);
+            if (openButton) openButton.onClick.AddListener(Open);
             closeButton.onClick.AddListener(Close);
             doneButton.onClick.AddListener(Close);
             russianButton.onClick.AddListener(SelectRussian);
@@ -40,9 +40,9 @@ namespace RGBPixelCanvas.UI
 
         public void Open()
         {
-            paintInput.SetModalBlocked(true);
+            if (paintInput) paintInput.SetModalBlocked(true);
             input.IsSuspended = true;
-            preview.SetPreview(false);
+            if (preview) preview.SetPreview(false);
             overlay.SetActive(true);
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
         }
@@ -52,7 +52,7 @@ namespace RGBPixelCanvas.UI
             if (!IsOpen) return;
             overlay.SetActive(false);
             input.IsSuspended = false;
-            paintInput.SetModalBlocked(false);
+            if (paintInput) paintInput.SetModalBlocked(false);
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
             PlayerPrefs.Save();
         }

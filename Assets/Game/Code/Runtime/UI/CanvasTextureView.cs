@@ -43,12 +43,12 @@ namespace RGBPixelCanvas.UI
             return RenderPixel(y * model.Width + x);
         }
 
-        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands)
+        public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, Color32[] target = null)
         {
             image = GetComponent<RawImage>();
             source = image.texture; sourceUv = image.uvRect;
             model = canvas; processor = commands;
-            reference = ReadReference(source, sourceUv, model.Width, model.Height);
+            reference = target != null ? (Color32[])target.Clone() : ReadReference(source, sourceUv, model.Width, model.Height);
             referenceTexture = new Texture2D(model.Width, model.Height, TextureFormat.RGBA32, false)
                 { name = "Target reference", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             referenceTexture.SetPixels32(reference);
@@ -110,7 +110,7 @@ namespace RGBPixelCanvas.UI
             return new Color(r, g, b, 1);
         }
 
-        private static Color32[] ReadReference(Texture source, Rect uv, int width, int height)
+        public static Color32[] ReadReference(Texture source, Rect uv, int width, int height)
         {
             var previous = RenderTexture.active;
             var temporary = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);

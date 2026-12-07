@@ -14,29 +14,75 @@ namespace RGBPixelCanvas.UI
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
         private BrushPresenter presenter;
+        [SerializeField] private PaintingLevel defaultLevel;
+        [SerializeField] private TMPro.TMP_Text saveStatus;
+        private GameProgress progress;
+        private bool dirty;
+        private float nextSave;
+        private readonly UnityEngine.Localization.LocalizedString saveError = new UnityEngine.Localization.LocalizedString("UI", "save.error");
 
         private void Awake()
         {
-            if (!settings || !canvasView || !pointerInput || !paletteView || !paletteView.IsConfigured)
+            if (!settings || !defaultLevel || !canvasView || !pointerInput || !paletteView || !paletteView.IsConfigured)
             {
-                Debug.LogError("BrushGym: assign settings, canvas, pointer input and all palette buttons in Inspector.", this);
+                Debug.LogError("BrushGym: assign default level, settings, canvas, pointer input and all palette buttons in Inspector.", this);
                 enabled = false;
                 return;
             }
-            model = new RgbCanvasModel(settings.CanvasSize, settings.CanvasSize, 100);
+            progress = GameLaunch.Consume(defaultLevel);
+            model = progress.CreateModel();
             processor = new LocalPaintProcessor(model, settings.UndoLimit);
-            canvasView.Initialize(model, processor);
+            canvasView.Initialize(model, processor, progress.reference);
+            processor.Changed += MarkDirty;
+            dirty = true;
+            SaveProgress();
         }
         private void OnEnable()
         {
             if (model != null)
+            {
                 presenter = new BrushPresenter(model, processor, pointerInput, paletteView, settings);
+                pointerInput.StrokeEnded += SaveAfterStroke;
+            }
         }
-        private void Update() => presenter?.Tick(Time.unscaledDeltaTime);
+        private void Update()
+        {
+            presenter?.Tick(Time.unscaledDeltaTime);
+            if (dirty && Time.unscaledTime >= nextSave) SaveProgress();
+        }
+        private void MarkDirty(PixelRegion region) { dirty = true; }
+        private void SaveAfterStroke() => SaveProgress();
+        public bool SaveProgress()
+        {
+            if (model == null || !dirty) return true;
+            try
+            {
+                progress.Capture(model);
+                ProgressRepository.Local.Save(progress);
+                dirty = false;
+                if (saveStatus) saveStatus.text = string.Empty;
+                return true;
+            }
+            catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
+            {
+                if (saveStatus) saveStatus.text = saveError.GetLocalizedString();
+                return false;
+            }
+            finally { nextSave = Time.unscaledTime + 2; }
+        }
+        public void ReturnToMenu()
+        {
+            pointerInput.CancelStroke();
+            if (SaveProgress()) UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        }
+        private void OnApplicationPause(bool paused) { if (paused) SaveProgress(); }
+        private void OnApplicationQuit() => SaveProgress();
         private void OnDisable()
         {
             pointerInput?.CancelStroke();
             presenter?.Dispose(); presenter = null;
+            if (pointerInput) pointerInput.StrokeEnded -= SaveAfterStroke;
+            SaveProgress();
         }
         private void OnDestroy() { if (canvasView != null) canvasView.Release(); }
     }

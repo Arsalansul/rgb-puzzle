@@ -155,6 +155,102 @@ MonoBehaviour:
     m_Key: menu.quit
     m_Metadata:
       m_Items: []
+  - m_Id: 360122759376896
+    m_Key: gallery.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485760
+    m_Key: gallery.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485761
+    m_Key: gallery.collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485762
+    m_Key: gallery.personal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485763
+    m_Key: gallery.add
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485764
+    m_Key: gallery.collectionHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485765
+    m_Key: gallery.personalHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485766
+    m_Key: gallery.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485767
+    m_Key: gallery.custom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485768
+    m_Key: gallery.notStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485769
+    m_Key: gallery.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485770
+    m_Key: gallery.complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485771
+    m_Key: gallery.view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485772
+    m_Key: gallery.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485773
+    m_Key: gallery.confirmRestart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485774
+    m_Key: gallery.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485775
+    m_Key: gallery.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485776
+    m_Key: gallery.heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485777
+    m_Key: gallery.penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485778
+    m_Key: gallery.duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485779
+    m_Key: gallery.reindeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 516054197858304
+    m_Key: create.rotateLeft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 516054264967168
+    m_Key: create.rotateRight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 518020277858304
+    m_Key: create.pickerUnavailable
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

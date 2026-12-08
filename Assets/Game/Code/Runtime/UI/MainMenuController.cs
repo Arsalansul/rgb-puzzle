@@ -12,6 +12,8 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private PaintingLevel firstLevel;
         [SerializeField] private Button newGameButton, continueButton;
         [SerializeField] private TMP_Text status;
+        [SerializeField] private GalleryView gallery;
+        [SerializeField] private PuzzleCreationView creation;
         private readonly LocalizedString saveError = new LocalizedString("UI", "save.error");
         private bool loading;
         public void Quit()
@@ -25,7 +27,7 @@ namespace RGBPixelCanvas.UI
         }
         private void OnEnable()
         {
-            newGameButton.onClick.AddListener(NewGame);
+            if (!gallery) newGameButton.onClick.AddListener(NewGame);
             continueButton.onClick.AddListener(Continue);
             continueButton.interactable = ProgressRepository.Local.TryLoad(out _);
         }
@@ -37,6 +39,7 @@ namespace RGBPixelCanvas.UI
         public void NewGame()
         {
             if (loading) return;
+            if (gallery) { gallery.OpenCollection(); return; }
             Launch(firstLevel.CreateNew());
         }
         public void Continue()
@@ -50,7 +53,7 @@ namespace RGBPixelCanvas.UI
             if (loading) return;
             try { ProgressRepository.Local.Save(progress); }
             catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
-            { status.text = saveError.GetLocalizedString(); return; }
+            { status.text = saveError.GetLocalizedString(); if (gallery) gallery.ShowSaveError(); if (creation) creation.ShowSaveError(); return; }
             loading = true;
             GameLaunch.Set(progress);
             SceneManager.LoadScene("BrushGym");

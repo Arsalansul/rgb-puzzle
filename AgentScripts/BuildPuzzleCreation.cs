@@ -75,7 +75,7 @@ public static class BuildPuzzleCreation
             {"create.empty","Выберите изображение","Choose an image"},{"create.count","{0} × {1} · {2} пикселей","{0} × {1} · {2} pixels"},
             {"create.error","Не удалось открыть PNG/JPEG. Проверьте файл и его размер.","Cannot open PNG/JPEG. Check the file and its size."},
             {"create.sizeError","Каждая сторона должна быть от 1 до 128.","Each side must be between 1 and 128."},
-            {"create.pathHint","На этой платформе вставьте путь к файлу и нажмите «Загрузить».","On this platform, enter a local file path and press Load."}
+            {"create.pickerUnavailable","Выбор изображения пока недоступен на этой платформе.","Image selection is not yet available on this platform."}
         };
         foreach(var table in collection.StringTables)
         { for(int i=0;i<entries.GetLength(0);i++)table.AddEntry(entries[i,0],entries[i,table.LocaleIdentifier.Code=="ru"?1:2]);EditorUtility.SetDirty(table); }
@@ -96,8 +96,7 @@ public static class BuildPuzzleCreation
         var close=Button("CloseCreation",panel,-415,-320,220,"create.close");var start=Button("StartPuzzle",panel,415,-320,220,"create.start");start.interactable=false;
         start.transform.Find("Fill").GetComponent<UnityEngine.UI.Image>().color=Gold;
         start.transform.Find("Label").GetComponent<TMP_Text>().color=new Color32(24,25,28,255);
-        var path=Input("ImagePath",panel,-125,245,780,"",false); var browse=Button("BrowseImage",panel,420,245,220,"create.browse");
-        var load=Button("LoadImage",panel,420,180,220,"create.load");
+        var browse=Button("BrowseImage",panel,0,245,320,"create.browse");
         Text("PreviewLabel",panel,-300,150,420,40,"",22,"create.preview");
         var well=Rect("PreviewWell",panel,-300,-60,400,400); Image(well,new Color32(14,15,17,255));
         var preview=Rect("PuzzlePreview",well,0,0,360,360).gameObject.AddComponent<UnityEngine.UI.RawImage>();preview.raycastTarget=false;preview.color=Color.white;preview.enabled=false;
@@ -112,11 +111,11 @@ public static class BuildPuzzleCreation
         toggle.targetGraphic=box;toggle.graphic=check;toggle.isOn=false;Text("Label",tr,20,0,390,40,"",22,"create.aspect");
         Text("CropXLabel",panel,240,-150,420,32,"",20,"create.cropX");var cropX=Slider("CropX",panel,240,-184);
         Text("CropYLabel",panel,240,-223,420,32,"",20,"create.cropY");var cropY=Slider("CropY",panel,240,-256);
-        var status=Text("CreationStatus",panel,-110,182,800,60,"",21);
+        var status=Text("CreationStatus",panel,0,190,1000,60,"",21);
         var controller=GameObject.Find("MainMenuController").AddComponent<PuzzleCreationView>();
         Set(controller,"overlay",overlay.gameObject);Set(controller,"menu",controller.GetComponent<MainMenuController>());
-        Set(controller,"open",open);Set(controller,"close",close);Set(controller,"browse",browse);Set(controller,"load",load);Set(controller,"start",start);
-        Set(controller,"path",path);Set(controller,"width",width);Set(controller,"height",height);Set(controller,"preserveAspect",toggle);
+        Set(controller,"open",open);Set(controller,"close",close);Set(controller,"browse",browse);Set(controller,"start",start);
+        Set(controller,"width",width);Set(controller,"height",height);Set(controller,"preserveAspect",toggle);
         Set(controller,"cropX",cropX);Set(controller,"cropY",cropY);Set(controller,"preview",preview);Set(controller,"status",status);Set(controller,"count",count);
         var so=new SerializedObject(controller);var array=so.FindProperty("presets");array.arraySize=4;
         for(int i=0;i<4;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=presets[i];so.ApplyModifiedPropertiesWithoutUndo();

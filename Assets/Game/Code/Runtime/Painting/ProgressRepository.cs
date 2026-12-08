@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.IO.Compression;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace RGBPixelCanvas.Painting
@@ -20,6 +22,47 @@ namespace RGBPixelCanvas.Painting
             if (File.Exists(path) || File.Exists(path + ".bak")) return false;
             string legacy = Path.Combine(Root, "progress-v1.json");
             return TryLegacy(legacy, out progress) || TryLegacy(legacy + ".bak", out progress);
+        }
+        public bool TryLoadSession(string sessionId, out GameProgress progress)
+        {
+            progress = null;
+            if (!Guid.TryParseExact(sessionId, "N", out _)) return false;
+            string file = Path.Combine(Root, "sessions", sessionId + ".rgb");
+            return TrySession(file, sessionId, out progress) || TrySession(file + ".bak", sessionId, out progress);
+        }
+
+        // Read headers only; browsing a large library must not inflate every canvas.
+        // No secondary index to migrate or lose: v2 sessions remain the source of truth.
+        public IReadOnlyList<SavedPuzzleSession> ListSessions()
+        {
+            string folder = Path.Combine(Root, "sessions");
+            if (!Directory.Exists(folder)) return Array.Empty<SavedPuzzleSession>();
+            var result = new List<SavedPuzzleSession>();
+            var ids = Directory.EnumerateFiles(folder, "*.rgb*")
+                .Select(file => Path.GetFileName(file).Split('.')[0]).Distinct(StringComparer.Ordinal);
+            foreach (string id in ids)
+            {
+                if (!Guid.TryParseExact(id, "N", out _)) continue;
+                string file = Path.Combine(folder, id + ".rgb");
+                if (TryHeader(file, id, out var item) || TryHeader(file + ".bak", id, out item)) result.Add(item);
+            }
+            return result.OrderByDescending(item => item.UpdatedUtc).ThenBy(item => item.SessionId, StringComparer.Ordinal).ToArray();
+        }
+        private static bool TryHeader(string file, string sessionId, out SavedPuzzleSession item)
+        {
+            item = null;
+            try
+            {
+                using (var reader = Open(file))
+                {
+                    if (reader.ReadInt32() != 2) return false;
+                    byte[] hash = reader.ReadBytes(32);
+                    if (hash.Length != 32) return false;
+                    item = new SavedPuzzleSession(sessionId, BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant(), File.GetLastWriteTimeUtc(file));
+                    return true;
+                }
+            }
+            catch (Exception e) when (IsReadFailure(e)) { return false; }
         }
         private bool TryLegacy(string file, out GameProgress progress)
         {

@@ -163,6 +163,102 @@ MonoBehaviour:
     m_Localized: Quit
     m_Metadata:
       m_Items: []
+  - m_Id: 360122759376896
+    m_Localized: Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485760
+    m_Localized: GALLERY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485761
+    m_Localized: Collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485762
+    m_Localized: From image
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485763
+    m_Localized: Add image
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485764
+    m_Localized: Choose a picture. Each one keeps its own progress.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485765
+    m_Localized: Your pictures are stored on this device.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485766
+    m_Localized: Your pictures will appear here. Add your first one!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485767
+    m_Localized: My picture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485768
+    m_Localized: Not started
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485769
+    m_Localized: 'Pixels matched: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485770
+    m_Localized: Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485771
+    m_Localized: View result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485772
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485773
+    m_Localized: Confirm restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485774
+    m_Localized: Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485775
+    m_Localized: Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485776
+    m_Localized: Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485777
+    m_Localized: Penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485778
+    m_Localized: Gentleman duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360122826485779
+    m_Localized: Little reindeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 516054197858304
+    m_Localized: "Left 90\xB0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 516054264967168
+    m_Localized: "Right 90\xB0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 518020277858304
+    m_Localized: Image selection is not yet available on this platform.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

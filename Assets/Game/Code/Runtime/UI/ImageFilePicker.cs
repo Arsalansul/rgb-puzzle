@@ -24,7 +24,7 @@ namespace RGBPixelCanvas.UI
             }
             finally { Marshal.FreeHGlobal(buffer); }
 #else
-            throw new PlatformNotSupportedException("Use a local path on this platform");
+            throw new PlatformNotSupportedException("Image file selection is not supported on this platform");
 #endif
         }
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR

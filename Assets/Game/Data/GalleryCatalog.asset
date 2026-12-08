@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e910f5a09ff82974bb54c93e4b481160, type: 3}
+  m_Name: GalleryCatalog
+  m_EditorClassIdentifier: RGBPixelCanvas.Game::RGBPixelCanvas.Painting.GalleryCatalog
+  entries:
+  - titleKey: gallery.heart
+    target: {fileID: 2800000, guid: ccbf41f7552430e47982c559537d807e, type: 3}
+  - titleKey: gallery.penguin
+    target: {fileID: 2800000, guid: 2f805db643831c347940668af3b4d78f, type: 3}
+  - titleKey: gallery.duck
+    target: {fileID: 2800000, guid: fc30e7a7f73f9b64dbb8c0284bf2490a, type: 3}
+  - titleKey: gallery.reindeer
+    target: {fileID: 2800000, guid: 3cf41ba2b64312149af73f9fc0b9f488, type: 3}

@@ -34,6 +34,7 @@
 MemoryCaptures/
 
 # IDE-generated files
+.idea/
 *.csproj
 *.sln
 *.suo

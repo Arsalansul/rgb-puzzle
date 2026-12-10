@@ -12,6 +12,8 @@ namespace RGBPixelCanvas.UI
     {
         [SerializeField] private UnityEngine.UI.Button button;
         [SerializeField] private TMP_Text counter, status;
+        [SerializeField] private GameObject statusBackground;
+        private bool hintSpentThisSession;
         [SerializeField] private CanvasNavigationController navigation;
         [SerializeField] private CanvasNavigationInput input;
         [SerializeField] private CanvasPointerInput surface;
@@ -54,6 +56,13 @@ namespace RGBPixelCanvas.UI
             counter.text = string.IsNullOrEmpty(titleTemplate) ? string.Empty :
                 string.Format(CultureInfo.InvariantCulture, titleTemplate, hints.Remaining, PixelHints.InitialCount);
             SetMessage(hints.ActivePixel >= 0 ? "hint.found" : hints.Remaining == 0 ? "hint.empty" : "hint.ready");
+            if (hints.ActivePixel < 0) hintSpentThisSession = false;
+            ShowStatus(hintSpentThisSession && hints.ActivePixel >= 0);
+        }
+        private void ShowStatus(bool show)
+        {
+            if (status) status.gameObject.SetActive(show);
+            if (statusBackground) statusBackground.SetActive(show);
         }
         private void SetMessage(string key)
         {
@@ -64,16 +73,19 @@ namespace RGBPixelCanvas.UI
             if (hints == null || !isActiveAndEnabled || surface.IsBlocked || input.IsSuspended || textureView.IsShowingReference) return;
             surface.CancelStroke();
             var result = hints.Request(model, puzzle);
+            if (result == PixelHintResult.Found) hintSpentThisSession = true;
             if (result == PixelHintResult.Found || result == PixelHintResult.Repeated)
             {
                 navigation.FocusPixel(hints.ActivePixel % model.Width, hints.ActivePixel / model.Width, model.Width, model.Height);
                 SetMessage("hint.found");
             }
             else SetMessage(result == PixelHintResult.NoErrors ? "hint.none" : "hint.empty");
+            ShowStatus(hintSpentThisSession && hints.ActivePixel >= 0);
         }
         private void LateUpdate()
         {
             bool blocked = surface.IsBlocked || input.IsSuspended || textureView.IsShowingReference;
+            ShowStatus(hintSpentThisSession && hints != null && hints.ActivePixel >= 0 && !blocked);
             button.interactable = hints != null && !blocked;
             bool visible = hints != null && hints.ActivePixel >= 0 && !blocked;
             marker.gameObject.SetActive(visible);
@@ -95,6 +107,8 @@ namespace RGBPixelCanvas.UI
             title.StringChanged -= TitleChanged;
             message.StringChanged -= MessageChanged;
             if (marker) marker.gameObject.SetActive(false);
+            hintSpentThisSession = false;
+            ShowStatus(false);
         }
         private void OnDestroy() { if (hints != null) hints.Changed -= Refresh; }
     }

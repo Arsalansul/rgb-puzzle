@@ -2014,6 +2014,7 @@ MonoBehaviour:
   button: {fileID: 1465368060}
   counter: {fileID: 305426787}
   status: {fileID: 1409928837}
+  statusBackground: {fileID: 690956324}
   navigation: {fileID: 447236568}
   input: {fileID: 447236569}
   surface: {fileID: 900070652}
@@ -2590,7 +2591,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &690956325
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2607,8 +2608,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 810, y: -320}
-  m_SizeDelta: {x: 280, y: 100}
+  m_AnchoredPosition: {x: 810, y: -345}
+  m_SizeDelta: {x: 280, y: 88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &690956326
 MonoBehaviour:
@@ -5358,7 +5359,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1409928835
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5375,8 +5376,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 810, y: -320}
-  m_SizeDelta: {x: 264, y: 90}
+  m_AnchoredPosition: {x: 810, y: -345}
+  m_SizeDelta: {x: 256, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1409928836
 CanvasRenderer:
@@ -7017,7 +7018,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -626, y: -104}
-  m_SizeDelta: {x: 86, y: 86}
+  m_SizeDelta: {x: 56, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1866891158
 MonoBehaviour:

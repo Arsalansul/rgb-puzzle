@@ -259,6 +259,10 @@ MonoBehaviour:
     m_Localized: Image selection is not yet available on this platform.
     m_Metadata:
       m_Items: []
+  - m_Id: 1255841359851520
+    m_Localized: "I \u2014 Eyedropper\nC \u2014 Saved color\nEsc \u2014 Cancel picking"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

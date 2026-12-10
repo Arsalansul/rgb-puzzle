@@ -251,6 +251,10 @@ MonoBehaviour:
     m_Key: create.pickerUnavailable
     m_Metadata:
       m_Items: []
+  - m_Id: 1255841359851520
+    m_Key: eyedropper.hint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

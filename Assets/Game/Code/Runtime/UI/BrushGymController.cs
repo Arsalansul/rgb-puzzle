@@ -11,6 +11,8 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private CanvasTextureView canvasView;
         [SerializeField] private CanvasPointerInput pointerInput;
         [SerializeField] private BrushPaletteView paletteView;
+        [SerializeField] private EyedropperView eyedropperView;
+        private EyedropperTool eyedropper;
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
         private BrushPresenter presenter;
@@ -31,6 +33,9 @@ namespace RGBPixelCanvas.UI
             }
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
+            eyedropper = new EyedropperTool(progress.Palette);
+            progress.Palette.Changed += MarkColorDirty;
+            if (eyedropperView) eyedropperView.Initialize(progress.Palette, eyedropper);
             processor = new LocalPaintProcessor(model, settings.UndoLimit);
             canvasView.Initialize(model, processor, progress.Puzzle.DisplayColors());
             processor.Changed += MarkDirty;
@@ -41,7 +46,7 @@ namespace RGBPixelCanvas.UI
         {
             if (model != null)
             {
-                presenter = new BrushPresenter(model, processor, pointerInput, paletteView, settings);
+                presenter = new BrushPresenter(model, processor, pointerInput, paletteView, settings, progress.Palette, eyedropper);
                 pointerInput.StrokeEnded += SaveAfterStroke;
             }
         }
@@ -51,6 +56,7 @@ namespace RGBPixelCanvas.UI
             if (dirty && Time.unscaledTime >= nextSave) SaveProgress();
         }
         private void MarkDirty(PixelRegion region) { dirty = true; }
+        private void MarkColorDirty() { dirty = true; }
         private void SaveAfterStroke() => SaveProgress();
         public bool SaveProgress()
         {
@@ -84,6 +90,10 @@ namespace RGBPixelCanvas.UI
             if (pointerInput) pointerInput.StrokeEnded -= SaveAfterStroke;
             SaveProgress();
         }
-        private void OnDestroy() { if (canvasView != null) canvasView.Release(); }
+        private void OnDestroy()
+        {
+            if (progress != null) progress.Palette.Changed -= MarkColorDirty;
+            if (canvasView != null) canvasView.Release();
+        }
     }
 }

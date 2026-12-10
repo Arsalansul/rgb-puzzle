@@ -42,7 +42,9 @@ namespace RGBPixelCanvas.Painting
             model.ValidatePoint(command.FromX, command.FromY);
             model.ValidatePoint(command.ToX, command.ToY);
             RgbCanvasModel.ValidateChannel(command.Channel);
-            if (command.Size < 1 || command.Amount == 0 || command.Size > Math.Max(model.Width, model.Height))
+            if (command.Size < 1 || (!command.ReplaceColor && command.Amount == 0) || command.Size > Math.Max(model.Width, model.Height))
+                throw new ArgumentOutOfRangeException(nameof(command));
+            if (command.ReplaceColor && (command.Color.R > model.Maximum || command.Color.G > model.Maximum || command.Color.B > model.Maximum))
                 throw new ArgumentOutOfRangeException(nameof(command));
             int low = (command.Size - 1) / 2, high = command.Size / 2;
             int minX = Math.Max(0, Math.Min(command.FromX, command.ToX) - low);
@@ -64,7 +66,9 @@ namespace RGBPixelCanvas.Painting
                     int index = y * model.Width + x;
                     if (visited[index] == generation) continue;
                     visited[index] = generation;
-                    changed |= model.Add(x, y, command.Channel, command.Amount);
+                    changed |= command.ReplaceColor
+                        ? model.SetRgb(x, y, command.Color.R, command.Color.G, command.Color.B)
+                        : model.Add(x, y, command.Channel, command.Amount);
                 }
                 if (cx == command.ToX && cy == command.ToY) break;
                 int twice = 2 * error;

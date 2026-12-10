@@ -34,14 +34,14 @@ namespace RGBPixelCanvas.UI
         private void SelectRed() => ChannelRequested?.Invoke(PaintChannel.Red);
         private void SelectGreen() => ChannelRequested?.Invoke(PaintChannel.Green);
         private void SelectBlue() => ChannelRequested?.Invoke(PaintChannel.Blue);
-        public void Show(PaintChannel selected)
+        public void Show(PaintChannel selected, bool channelMode = true)
         {
             bool changed = hasShownChannel && shownChannel != selected;
             shownChannel = selected;
             hasShownChannel = true;
-            SetSelected(redButton, selected == PaintChannel.Red);
-            SetSelected(greenButton, selected == PaintChannel.Green);
-            SetSelected(blueButton, selected == PaintChannel.Blue);
+            SetSelected(redButton, channelMode && selected == PaintChannel.Red);
+            SetSelected(greenButton, channelMode && selected == PaintChannel.Green);
+            SetSelected(blueButton, channelMode && selected == PaintChannel.Blue);
             if (changed) ChannelChanged?.Invoke(selected);
         }
         private static void SetSelected(Button button, bool selected)

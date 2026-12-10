@@ -10,6 +10,7 @@ namespace RGBPixelCanvas.UI
     public sealed class CanvasTextureView : MonoBehaviour
     {
         private const int TileSize = 64;
+        [SerializeField, Range(0, 1)] private float referenceGuideOpacity = .12f;
         private RawImage image;
         private Texture source;
         private Rect sourceUv;
@@ -40,7 +41,8 @@ namespace RGBPixelCanvas.UI
         public Color GetDisplayedColor(int x, int y)
         {
             model.ValidatePoint(x, y);
-            return RenderPixel(y * model.Width + x);
+            // Tooltip reports paint data, never the faint reference guide.
+            return PaintColor(y * model.Width + x);
         }
 
         public void Initialize(RgbCanvasModel canvas, IPaintCommandProcessor commands, Color[] target = null)
@@ -103,6 +105,17 @@ namespace RGBPixelCanvas.UI
         }
 
         private Color RenderPixel(int index)
+            => ComposeWithGuide(PaintColor(index), reference[index], referenceGuideOpacity);
+
+        // Black is the unpainted/erased canvas. Non-black paint is opaque over the guide.
+        public static Color ComposeWithGuide(Color paint, Color target, float opacity)
+        {
+            if (paint.r != 0 || paint.g != 0 || paint.b != 0) return paint;
+            float strength = Mathf.Clamp01(opacity);
+            return new Color(target.r * strength, target.g * strength, target.b * strength, 1);
+        }
+
+        private Color PaintColor(int index)
         {
             var channels = model.Channels;
             float r = channels[index * 3] / (float)model.Maximum;

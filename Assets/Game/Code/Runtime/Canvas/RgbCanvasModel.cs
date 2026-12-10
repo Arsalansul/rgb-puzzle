@@ -49,6 +49,13 @@ namespace RGBPixelCanvas.Canvas
             return true;
         }
         internal ushort[] Capture() => (ushort[])channels.Clone();
+        internal bool SetRgb(int x, int y, int r, int g, int b)
+        {
+            int index = (y * Width + x) * 3;
+            bool changed = channels[index] != r || channels[index + 1] != g || channels[index + 2] != b;
+            channels[index] = (ushort)r; channels[index + 1] = (ushort)g; channels[index + 2] = (ushort)b;
+            return changed;
+        }
         internal void Restore(ushort[] snapshot) => Array.Copy(snapshot, channels, channels.Length);
         internal void ValidatePoint(int x, int y)
         {

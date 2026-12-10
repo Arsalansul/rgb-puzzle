@@ -55,7 +55,8 @@ namespace RGBPixelCanvas.Painting
             {
                 using (var reader = Open(file))
                 {
-                    if (reader.ReadInt32() != 2) return false;
+                    int version = reader.ReadInt32();
+                    if (version != 2 && version != 3) return false;
                     byte[] hash = reader.ReadBytes(32);
                     if (hash.Length != 32) return false;
                     item = new SavedPuzzleSession(sessionId, BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant(), File.GetLastWriteTimeUtc(file));
@@ -98,7 +99,8 @@ namespace RGBPixelCanvas.Painting
             {
                 using (var reader = Open(file))
                 {
-                    if (reader.ReadInt32() != 2) return false;
+                    int version = reader.ReadInt32();
+                    if (version != 2 && version != 3) return false;
                     var idBytes = reader.ReadBytes(32);
                     if (idBytes.Length != 32) return false;
                     string id = BitConverter.ToString(idBytes).Replace("-", "").ToLowerInvariant();
@@ -106,6 +108,19 @@ namespace RGBPixelCanvas.Painting
                     if (puzzle.Id != id) return false;
                     var result = new GameProgress(puzzle, sessionId);
                     for (int i = 0; i < result.channels.Length; i++) result.channels[i] = reader.ReadByte();
+                    if (version == 3)
+                    {
+                        byte mode = reader.ReadByte();
+                        if (mode > 1) return false;
+                        result.Palette.SetEnabled(mode == 1);
+                        result.Palette.SetActive(ReadColor(reader));
+                        for (int i = 0; i < MixedPalette.SlotCount; i++)
+                        {
+                            byte occupied = reader.ReadByte();
+                            if (occupied > 1) return false;
+                            if (occupied == 1) result.Palette.RestoreSlot(i, ReadColor(reader));
+                        }
+                    }
                     if (!result.IsValid() || reader.BaseStream.ReadByte() != -1) return false;
                     progress = result; return true;
                 }
@@ -113,6 +128,9 @@ namespace RGBPixelCanvas.Painting
             catch (Exception e) when (IsReadFailure(e)) { return false; }
         }
         private static bool IsReadFailure(Exception e) => e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is OverflowException;
+        private static MixedColor ReadColor(BinaryReader reader) => new MixedColor(reader.ReadByte(), reader.ReadByte(), reader.ReadByte());
+        private static void WriteColor(BinaryWriter writer, MixedColor color)
+        { writer.Write(color.R); writer.Write(color.G); writer.Write(color.B); }
         private static BinaryReader Open(string file) => new BinaryReader(new GZipStream(File.OpenRead(file), CompressionMode.Decompress));
         private static PuzzleDefinition ReadPuzzle(string file)
         {
@@ -137,9 +155,17 @@ namespace RGBPixelCanvas.Painting
             });
             WriteBinary(Path.Combine(Root, "sessions", progress.SessionId + ".rgb"), writer =>
             {
-                writer.Write(2);
+                writer.Write(3);
                 for (int i = 0; i < 64; i += 2) writer.Write(Convert.ToByte(progress.Puzzle.Id.Substring(i, 2), 16));
                 foreach (int channel in progress.channels) writer.Write((byte)channel);
+                writer.Write((byte)(progress.Palette.Enabled ? 1 : 0));
+                WriteColor(writer, progress.Palette.Active);
+                for (int i = 0; i < MixedPalette.SlotCount; i++)
+                {
+                    var slot = progress.Palette.GetSlot(i);
+                    writer.Write((byte)(slot.HasValue ? 1 : 0));
+                    if (slot.HasValue) WriteColor(writer, slot.Value);
+                }
             });
             string json = JsonUtility.ToJson(new Pointer { sessionId = progress.SessionId });
             if (!File.Exists(path) || File.ReadAllText(path) != json)

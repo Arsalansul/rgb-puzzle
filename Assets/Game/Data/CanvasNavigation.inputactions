@@ -1,28 +1,225 @@
 {
-  "name": "CanvasNavigation",
-  "maps": [{
-    "name": "Canvas",
-    "id": "b15827b1-d149-41db-8f53-265fabfc6b6b",
-    "actions": [
-      { "name": "Point", "type": "Value", "id": "4b2d8d27-6860-40b5-911d-6ff44fece1cc", "expectedControlType": "Vector2", "initialStateCheck": true },
-      { "name": "Zoom", "type": "Value", "id": "f099192f-d29a-42ba-95af-4948ac4c1335", "expectedControlType": "Axis" },
-      { "name": "Pan", "type": "Button", "id": "a389765e-2fb6-4ad0-93d6-42899fbb689f", "expectedControlType": "Button" },
-      { "name": "Preview", "type": "Button", "id": "918fbb65-b324-4d08-9eb3-52496f9dbe77", "expectedControlType": "Button" },
-      { "name": "SelectRed", "type": "Button", "id": "22222222-5d22-4ab1-a120-000000000001", "expectedControlType": "Button" },
-      { "name": "SelectGreen", "type": "Button", "id": "22222222-5d22-4ab1-a120-000000000002", "expectedControlType": "Button" },
-      { "name": "SelectBlue", "type": "Button", "id": "22222222-5d22-4ab1-a120-000000000003", "expectedControlType": "Button" },
-      { "name": "Cancel", "type": "Button", "id": "22222222-5d22-4ab1-a120-000000000004", "expectedControlType": "Button" }
+    "version": 1,
+    "name": "CanvasNavigation",
+    "maps": [
+        {
+            "name": "Canvas",
+            "id": "b15827b1-d149-41db-8f53-265fabfc6b6b",
+            "actions": [
+                {
+                    "name": "Point",
+                    "type": "Value",
+                    "id": "4b2d8d27-6860-40b5-911d-6ff44fece1cc",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Zoom",
+                    "type": "Value",
+                    "id": "f099192f-d29a-42ba-95af-4948ac4c1335",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Pan",
+                    "type": "Button",
+                    "id": "a389765e-2fb6-4ad0-93d6-42899fbb689f",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Preview",
+                    "type": "Button",
+                    "id": "918fbb65-b324-4d08-9eb3-52496f9dbe77",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SelectRed",
+                    "type": "Button",
+                    "id": "22222222-5d22-4ab1-a120-000000000001",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SelectGreen",
+                    "type": "Button",
+                    "id": "22222222-5d22-4ab1-a120-000000000002",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SelectBlue",
+                    "type": "Button",
+                    "id": "22222222-5d22-4ab1-a120-000000000003",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Cancel",
+                    "type": "Button",
+                    "id": "22222222-5d22-4ab1-a120-000000000004",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Eyedropper",
+                    "type": "Button",
+                    "id": "3aefa29e-d46a-4c28-8898-616c559e0d71",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SelectSavedColor",
+                    "type": "Button",
+                    "id": "04db987e-591f-4e07-b866-eac86f64fbb6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "9818cb29-b947-46aa-8d46-326ab96eff92",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c2fbf13c-560c-4c65-9854-06682fdb2648",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "52cc0ae5-dc8b-4c71-8a69-59831091075c",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pan",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4e750c68-4f82-48ab-bf89-d01517fbef70",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Preview",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "33333333-5d22-4ab1-a120-000000000001",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SelectRed",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "33333333-5d22-4ab1-a120-000000000002",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SelectGreen",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "33333333-5d22-4ab1-a120-000000000003",
+                    "path": "<Keyboard>/b",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SelectBlue",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "33333333-5d22-4ab1-a120-000000000004",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fca924e0-795f-42cc-8a86-de8064ec1d93",
+                    "path": "<Keyboard>/i",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Eyedropper",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e32f9440-7aba-4b89-bcca-04ec1e667f76",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SelectSavedColor",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
     ],
-    "bindings": [
-      { "id": "9818cb29-b947-46aa-8d46-326ab96eff92", "path": "<Pointer>/position", "action": "Point" },
-      { "id": "c2fbf13c-560c-4c65-9854-06682fdb2648", "path": "<Mouse>/scroll/y", "action": "Zoom" },
-      { "id": "52cc0ae5-dc8b-4c71-8a69-59831091075c", "path": "<Mouse>/middleButton", "action": "Pan" },
-      { "id": "4e750c68-4f82-48ab-bf89-d01517fbef70", "path": "<Keyboard>/tab", "action": "Preview" },
-      { "id": "33333333-5d22-4ab1-a120-000000000001", "path": "<Keyboard>/r", "action": "SelectRed" },
-      { "id": "33333333-5d22-4ab1-a120-000000000002", "path": "<Keyboard>/g", "action": "SelectGreen" },
-      { "id": "33333333-5d22-4ab1-a120-000000000003", "path": "<Keyboard>/b", "action": "SelectBlue" },
-      { "id": "33333333-5d22-4ab1-a120-000000000004", "path": "<Keyboard>/escape", "action": "Cancel" }
-    ]
-  }],
-  "controlSchemes": []
+    "controlSchemes": []
 }

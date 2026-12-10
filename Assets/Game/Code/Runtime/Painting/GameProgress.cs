@@ -10,6 +10,7 @@ namespace RGBPixelCanvas.Painting
         public int width => Puzzle.Width;
         public int height => Puzzle.Height;
         public int[] channels;
+        public MixedPalette Palette { get; } = new MixedPalette();
         public GameProgress(PuzzleDefinition puzzle, string sessionId = null)
         {
             Puzzle = puzzle ?? throw new ArgumentNullException(nameof(puzzle));

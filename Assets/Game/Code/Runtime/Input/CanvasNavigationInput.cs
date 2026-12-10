@@ -19,7 +19,9 @@ namespace RGBPixelCanvas.Input
     {
         [SerializeField] private InputActionAsset actions;
         private InputActionAsset instance;
-        private InputAction point, zoom, pan, preview, red, green, blue, cancel;
+        private InputAction point, zoom, pan, preview, red, green, blue, cancel, eyedropper, savedColor;
+        public event Action EyedropperRequested;
+        public event Action SavedColorRequested;
         public event Action<PaintChannel> ChannelRequested;
         public event Action CancelRequested;
         public bool IsSuspended { get; set; }
@@ -41,12 +43,16 @@ namespace RGBPixelCanvas.Input
             green = instance.FindAction("Canvas/SelectGreen", true);
             blue = instance.FindAction("Canvas/SelectBlue", true);
             cancel = instance.FindAction("Canvas/Cancel", true);
+            eyedropper = instance.FindAction("Canvas/Eyedropper");
+            savedColor = instance.FindAction("Canvas/SelectSavedColor");
         }
         private void Update()
         {
             if (!Application.isFocused) return;
             if (cancel != null && cancel.WasPressedThisFrame()) CancelRequested?.Invoke();
             if (IsSuspended) return;
+            if (eyedropper != null && eyedropper.WasPressedThisFrame()) EyedropperRequested?.Invoke();
+            if (savedColor != null && savedColor.WasPressedThisFrame()) SavedColorRequested?.Invoke();
             if (red != null && red.WasPressedThisFrame()) ChannelRequested?.Invoke(PaintChannel.Red);
             if (green != null && green.WasPressedThisFrame()) ChannelRequested?.Invoke(PaintChannel.Green);
             if (blue != null && blue.WasPressedThisFrame()) ChannelRequested?.Invoke(PaintChannel.Blue);

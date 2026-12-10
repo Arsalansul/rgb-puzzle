@@ -23,6 +23,8 @@ namespace RGBPixelCanvas.Canvas
     public sealed class RgbCanvasModel
     {
         private readonly ushort[] channels;
+        private readonly byte[] painted;
+        public ReadOnlySpan<byte> Painted => painted;
         public int Width { get; }
         public int Height { get; }
         public ushort Maximum { get; }
@@ -34,6 +36,30 @@ namespace RGBPixelCanvas.Canvas
                 throw new ArgumentOutOfRangeException(nameof(width));
             Width = width; Height = height; Maximum = maximum;
             channels = new ushort[checked(width * height * 3)];
+            painted = new byte[(width * height + 7) / 8];
+        }
+        public bool WasPainted(int x, int y)
+        {
+            ValidatePoint(x, y);
+            int i = y * Width + x;
+            return (painted[i / 8] & (1 << (i % 8))) != 0;
+        }
+        internal bool MarkPainted(int x, int y)
+        {
+            int i = y * Width + x;
+            byte mask = (byte)(1 << (i % 8));
+            bool changed = (painted[i / 8] & mask) == 0;
+            painted[i / 8] |= mask;
+            return changed;
+        }
+        internal void RestorePainted(byte[] snapshot)
+        {
+            if (snapshot == null || snapshot.Length != painted.Length) throw new ArgumentException("Invalid painted mask");
+            Array.Copy(snapshot, painted, painted.Length);
+            // Pre-v4 sessions have no stroke history; non-black paint is the reliable evidence.
+            for (int i = 0; i < Width * Height; i++)
+                if (channels[i * 3] != 0 || channels[i * 3 + 1] != 0 || channels[i * 3 + 2] != 0)
+                    painted[i / 8] |= (byte)(1 << (i % 8));
         }
         public ushort GetChannel(int x, int y, PaintChannel channel)
         {

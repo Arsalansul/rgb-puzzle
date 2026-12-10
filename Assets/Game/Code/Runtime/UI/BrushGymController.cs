@@ -13,6 +13,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private BrushPaletteView paletteView;
         [SerializeField] private EyedropperView eyedropperView;
         [SerializeField] private EyedropperCursor eyedropperCursor;
+        [SerializeField] private PixelHintView hintView;
         private EyedropperTool eyedropper;
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
@@ -34,6 +35,8 @@ namespace RGBPixelCanvas.UI
             }
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
+            progress.Hints.Refresh(model, progress.Puzzle);
+            progress.Hints.Changed += SaveHintChange;
             eyedropper = new EyedropperTool(progress.Palette);
             if (eyedropperCursor) eyedropperCursor.Initialize(eyedropper);
             progress.Palette.Changed += MarkColorDirty;
@@ -41,6 +44,7 @@ namespace RGBPixelCanvas.UI
             processor = new LocalPaintProcessor(model, settings.UndoLimit);
             canvasView.Initialize(model, processor, progress.Puzzle.DisplayColors());
             processor.Changed += MarkDirty;
+            if (hintView) hintView.Initialize(progress.Hints, model, progress.Puzzle);
             dirty = true;
             SaveProgress();
         }
@@ -57,7 +61,12 @@ namespace RGBPixelCanvas.UI
             presenter?.Tick(Time.unscaledDeltaTime);
             if (dirty && Time.unscaledTime >= nextSave) SaveProgress();
         }
-        private void MarkDirty(PixelRegion region) { dirty = true; }
+        private void MarkDirty(PixelRegion region)
+        {
+            dirty = true;
+            progress.Hints.Refresh(model, progress.Puzzle);
+        }
+        private void SaveHintChange() { dirty = true; SaveProgress(); }
         private void MarkColorDirty() { dirty = true; }
         private void SaveAfterStroke() => SaveProgress();
         public bool SaveProgress()
@@ -95,6 +104,8 @@ namespace RGBPixelCanvas.UI
         private void OnDestroy()
         {
             if (progress != null) progress.Palette.Changed -= MarkColorDirty;
+            if (progress != null) progress.Hints.Changed -= SaveHintChange;
+            if (processor != null) processor.Changed -= MarkDirty;
             if (canvasView != null) canvasView.Release();
         }
     }

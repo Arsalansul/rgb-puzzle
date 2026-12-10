@@ -70,6 +70,18 @@ namespace RGBPixelCanvas.UI
             state.PanBy(delta.x, delta.y);
             Apply();
         }
+        public void FocusPixel(int x, int y, int width, int height)
+        {
+            if (width <= 0 || height <= 0 || x < 0 || y < 0 || x >= width || y >= height)
+                throw new System.ArgumentOutOfRangeException(nameof(x));
+            paintInput.CancelStroke();
+            CancelNavigation();
+            double zoom = Mathf.Max((float)state.Zoom, 24f / Mathf.Min(content.rect.width / width, content.rect.height / height));
+            state.ZoomAt(zoom / state.Zoom, 0, 0);
+            state.PanBy(-((x + .5) / width - .5) * state.Zoom - state.X,
+                -((y + .5) / height - .5) * state.Zoom - state.Y);
+            Apply();
+        }
         public bool TryLocalPoint(Vector2 screen, out Vector2 normalized)
         {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, screen, null, out var point);

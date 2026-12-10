@@ -66,6 +66,7 @@ namespace RGBPixelCanvas.Painting
                     int index = y * model.Width + x;
                     if (visited[index] == generation) continue;
                     visited[index] = generation;
+                    changed |= model.MarkPainted(x, y);
                     changed |= command.ReplaceColor
                         ? model.SetRgb(x, y, command.Color.R, command.Color.G, command.Color.B)
                         : model.Add(x, y, command.Channel, command.Amount);

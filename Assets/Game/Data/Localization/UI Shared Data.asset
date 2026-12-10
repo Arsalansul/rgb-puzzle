@@ -255,6 +255,26 @@ MonoBehaviour:
     m_Key: eyedropper.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 1358484832907264
+    m_Key: hint.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599040
+    m_Key: hint.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599041
+    m_Key: hint.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599042
+    m_Key: hint.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599043
+    m_Key: hint.none
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

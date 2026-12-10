@@ -56,7 +56,7 @@ namespace RGBPixelCanvas.Painting
                 using (var reader = Open(file))
                 {
                     int version = reader.ReadInt32();
-                    if (version != 2 && version != 3) return false;
+                    if (version < 2 || version > 4) return false;
                     byte[] hash = reader.ReadBytes(32);
                     if (hash.Length != 32) return false;
                     item = new SavedPuzzleSession(sessionId, BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant(), File.GetLastWriteTimeUtc(file));
@@ -100,7 +100,7 @@ namespace RGBPixelCanvas.Painting
                 using (var reader = Open(file))
                 {
                     int version = reader.ReadInt32();
-                    if (version != 2 && version != 3) return false;
+                    if (version < 2 || version > 4) return false;
                     var idBytes = reader.ReadBytes(32);
                     if (idBytes.Length != 32) return false;
                     string id = BitConverter.ToString(idBytes).Replace("-", "").ToLowerInvariant();
@@ -108,7 +108,7 @@ namespace RGBPixelCanvas.Painting
                     if (puzzle.Id != id) return false;
                     var result = new GameProgress(puzzle, sessionId);
                     for (int i = 0; i < result.channels.Length; i++) result.channels[i] = reader.ReadByte();
-                    if (version == 3)
+                    if (version >= 3)
                     {
                         byte mode = reader.ReadByte();
                         if (mode > 1) return false;
@@ -120,6 +120,13 @@ namespace RGBPixelCanvas.Painting
                             if (occupied > 1) return false;
                             if (occupied == 1) result.Palette.RestoreSlot(i, ReadColor(reader));
                         }
+                    }
+                    if (version >= 4)
+                    {
+                        result.Hints.Restore(reader.ReadByte(), reader.ReadInt32(), result.width * result.height);
+                        byte[] painted = reader.ReadBytes(result.Painted.Length);
+                        if (painted.Length != result.Painted.Length) return false;
+                        Array.Copy(painted, result.Painted, painted.Length);
                     }
                     if (!result.IsValid() || reader.BaseStream.ReadByte() != -1) return false;
                     progress = result; return true;
@@ -155,7 +162,7 @@ namespace RGBPixelCanvas.Painting
             });
             WriteBinary(Path.Combine(Root, "sessions", progress.SessionId + ".rgb"), writer =>
             {
-                writer.Write(3);
+                writer.Write(4);
                 for (int i = 0; i < 64; i += 2) writer.Write(Convert.ToByte(progress.Puzzle.Id.Substring(i, 2), 16));
                 foreach (int channel in progress.channels) writer.Write((byte)channel);
                 writer.Write((byte)(progress.Palette.Enabled ? 1 : 0));
@@ -166,6 +173,9 @@ namespace RGBPixelCanvas.Painting
                     writer.Write((byte)(slot.HasValue ? 1 : 0));
                     if (slot.HasValue) WriteColor(writer, slot.Value);
                 }
+                writer.Write((byte)progress.Hints.Remaining);
+                writer.Write(progress.Hints.ActivePixel);
+                writer.Write(progress.Painted);
             });
             string json = JsonUtility.ToJson(new Pointer { sessionId = progress.SessionId });
             if (!File.Exists(path) || File.ReadAllText(path) != json)

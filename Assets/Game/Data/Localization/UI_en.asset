@@ -263,6 +263,32 @@ MonoBehaviour:
     m_Localized: "I \u2014 Eyedropper\nC \u2014 Saved color\nEsc \u2014 Cancel picking"
     m_Metadata:
       m_Items: []
+  - m_Id: 1358484832907264
+    m_Localized: "Hint \xB7 {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599040
+    m_Localized: 'Find an incorrectly
+
+      painted pixel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599041
+    m_Localized: 'Pixel highlighted.
+
+      Repeat is free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599042
+    m_Localized: No hints remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358484912599043
+    m_Localized: 'No errors among
+
+      painted pixels'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

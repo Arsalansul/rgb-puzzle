@@ -1524,6 +1524,7 @@ GameObject:
   - component: {fileID: 447236571}
   - component: {fileID: 447236572}
   - component: {fileID: 447236573}
+  - component: {fileID: 447236574}
   m_Layer: 0
   m_Name: BrushGym
   m_TagString: Untagged
@@ -1563,6 +1564,7 @@ MonoBehaviour:
   pointerInput: {fileID: 900070652}
   paletteView: {fileID: 770005124}
   eyedropperView: {fileID: 447236573}
+  eyedropperCursor: {fileID: 447236574}
   defaultLevel: {fileID: 11400000, guid: e8d10f6dbc1c7ff45964f7ef69e0934b, type: 2}
   saveStatus: {fileID: 708235060}
 --- !u!114 &447236568
@@ -1675,6 +1677,23 @@ MonoBehaviour:
   colorSelection: {fileID: 334909411}
   sampleSelection: {fileID: 708119008}
   input: {fileID: 447236569}
+--- !u!114 &447236574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447236565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f07b9aa243beb046a9f3932065ae85c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RGBPixelCanvas.Game::RGBPixelCanvas.UI.EyedropperCursor
+  input: {fileID: 447236569}
+  surface: {fileID: 900070652}
+  navigation: {fileID: 447236568}
+  cursorTexture: {fileID: 2800000, guid: 19a1014c9b45b7f4583e4d7bde6a437b, type: 3}
+  hotspot: {x: 4, y: 27}
 --- !u!1 &516749945
 GameObject:
   m_ObjectHideFlags: 0

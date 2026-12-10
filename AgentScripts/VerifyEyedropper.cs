@@ -113,4 +113,32 @@ public static class VerifyEyedropper
         Check(hint.textInfo.lineCount==3 && !hint.isTextOverflowing,"Hint wrapped or overflowed");
         return "PASS: exactly one marker in all five tool states; three hint lines without overflow";
     }
+    public static async Task<string> CursorCheck()
+    {
+        var host=UnityEngine.Object.FindAnyObjectByType<BrushGymController>();
+        var cursor=host.GetComponent<EyedropperCursor>();var tool=Field<EyedropperTool>(host,"eyedropper");
+        var surface=Field<CanvasPointerInput>(host,"pointerInput");var rect=(RectTransform)surface.transform;
+        UnityEngine.Canvas.ForceUpdateCanvases();var center=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
+        tool.Cancel();cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"Inactive tool cursor");
+        tool.Toggle();cursor.UpdatePointer(center,true);Check(cursor.IsShowing,"Missing cursor on canvas");
+        cursor.UpdatePointer(new Vector2(-50,-50),true);Check(!cursor.IsShowing&&tool.IsPicking,"Leaving canvas canceled tool or kept cursor");
+        cursor.UpdatePointer(center,true);Check(cursor.IsShowing,"Reentry failed");
+        surface.SetPreviewBlocked(true);cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"Preview cursor");surface.SetPreviewBlocked(false);
+        surface.SetModalBlocked(true);cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"Modal cursor");surface.SetModalBlocked(false);
+        surface.SetNavigationBlocked(true);cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"Pan cursor");surface.SetNavigationBlocked(false);
+        cursor.UpdatePointer(center,false);Check(!cursor.IsShowing,"Unavailable pointer cursor");
+        var overlay=new GameObject("CursorTestOverlay",typeof(RectTransform),typeof(UnityEngine.UI.Image));
+        try
+        {
+            overlay.transform.SetParent(rect.parent,false);var cover=(RectTransform)overlay.transform;
+            cover.anchorMin=Vector2.zero;cover.anchorMax=Vector2.one;cover.offsetMin=cover.offsetMax=Vector2.zero;UnityEngine.Canvas.ForceUpdateCanvases();
+            await Task.Delay(100); // Let the new Graphic enter the canvas raycast/depth registry.
+            cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"UI overlay cursor");
+        }
+        finally {UnityEngine.Object.DestroyImmediate(overlay);}
+        cursor.UpdatePointer(center,true);Check(cursor.IsShowing,"Cursor did not return after overlay");
+        tool.Capture(Field<RgbCanvasModel>(host,"model"),0,0);Check(!cursor.IsShowing,"Cursor stayed after capture");
+        tool.Toggle();cursor.UpdatePointer(center,true);cursor.enabled=false;Check(!cursor.IsShowing,"Disable did not reset cursor");cursor.enabled=true;tool.Cancel();
+        return "PASS: cursor enter/leave/reenter, inactive, TAB/modal/pan, UI occlusion, unavailable pointer, capture and disable";
+    }
 }

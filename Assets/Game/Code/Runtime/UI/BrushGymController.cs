@@ -12,6 +12,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private CanvasPointerInput pointerInput;
         [SerializeField] private BrushPaletteView paletteView;
         [SerializeField] private EyedropperView eyedropperView;
+        [SerializeField] private EyedropperCursor eyedropperCursor;
         private EyedropperTool eyedropper;
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
@@ -34,6 +35,7 @@ namespace RGBPixelCanvas.UI
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
             eyedropper = new EyedropperTool(progress.Palette);
+            if (eyedropperCursor) eyedropperCursor.Initialize(eyedropper);
             progress.Palette.Changed += MarkColorDirty;
             if (eyedropperView) eyedropperView.Initialize(progress.Palette, eyedropper);
             processor = new LocalPaintProcessor(model, settings.UndoLimit);

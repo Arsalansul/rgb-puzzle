@@ -13,6 +13,7 @@ namespace RGBPixelCanvas.Input
         private bool navigationBlocked;
         private bool previewBlocked;
         private bool modalBlocked;
+        public bool IsBlocked => navigationBlocked || previewBlocked || modalBlocked;
         public void SetModalBlocked(bool blocked)
         {
             modalBlocked = blocked;

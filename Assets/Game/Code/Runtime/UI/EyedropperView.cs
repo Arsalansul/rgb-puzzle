@@ -12,6 +12,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private Image swatch;
         [SerializeField] private TMP_Text colorLabel;
         [SerializeField] private Outline colorOutline, sampleOutline;
+        [SerializeField] private Graphic colorSelection, sampleSelection;
         [SerializeField] private CanvasNavigationInput input;
         private MixedPalette colors;
         private EyedropperTool tool;
@@ -46,8 +47,10 @@ namespace RGBPixelCanvas.UI
             var c = colors.Active;
             swatch.color = new Color(c.R / 100f, c.G / 100f, c.B / 100f);
             colorLabel.color = (c.R * .2126f + c.G * .7152f + c.B * .0722f) > 55 ? Color.black : Color.white;
-            colorOutline.effectColor = colors.Enabled && !tool.IsPicking ? Color.white : new Color(.45f,.4f,.3f);
-            sampleOutline.enabled = tool.IsPicking;
+            colorOutline.effectColor = new Color(.35f,.35f,.35f);
+            sampleOutline.enabled = false;
+            if (colorSelection) colorSelection.enabled = colors.Enabled && !tool.IsPicking;
+            if (sampleSelection) sampleSelection.enabled = tool.IsPicking;
         }
         private void OnDisable() { Unbind(); tool?.Cancel(); }
     }

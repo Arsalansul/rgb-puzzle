@@ -100,4 +100,17 @@ public static class VerifyEyedropper
         }
         finally { UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard); }
     }
+    public static string Selection()
+    {
+        string[] names={"RedChannel","GreenChannel","BlueChannelSelected","SavedColor","Eyedropper"};
+        for(int i=0;i<names.Length;i++)
+        {
+            GameObject.Find(names[i]).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            for(int j=0;j<names.Length;j++)
+                Check(GameObject.Find(names[j]+"Selection").GetComponent<UnityEngine.UI.Image>().enabled==(i==j),"Selection marker mismatch: "+names[i]+" / "+names[j]);
+        }
+        var hint=GameObject.Find("EyedropperHint").GetComponent<TMPro.TMP_Text>();hint.ForceMeshUpdate();
+        Check(hint.textInfo.lineCount==3 && !hint.isTextOverflowing,"Hint wrapped or overflowed");
+        return "PASS: exactly one marker in all five tool states; three hint lines without overflow";
+    }
 }

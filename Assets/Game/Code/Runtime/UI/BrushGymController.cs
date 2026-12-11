@@ -15,6 +15,8 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private EyedropperCursor eyedropperCursor;
         [SerializeField] private PixelHintView hintView;
         [SerializeField] private VictoryView victoryView;
+        [SerializeField] private CanvasNavigationInput navigationInput;
+        [SerializeField] private ReferencePreviewController referencePreview;
         private EyedropperTool eyedropper;
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
@@ -35,6 +37,7 @@ namespace RGBPixelCanvas.UI
                 enabled = false;
                 return;
             }
+            if (victoryView) victoryView.Configure(navigationInput, pointerInput, referencePreview);
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
             progress.Hints.Refresh(model, progress.Puzzle);

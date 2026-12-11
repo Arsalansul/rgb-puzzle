@@ -2,10 +2,10 @@
 
 PROJECT: rgb-pixel-canvas
 PHASE: 4 — Environment
-UPDATED: 2026-12-11 00:12
+UPDATED: 2026-12-12 01:19
 
 ## Now
-Hints implemented on feature/hints: 3 per session, saved v4 budget and painted mask, scene-wired RU/EN button and marker. 78 EditMode tests and isolated runtime checks passed. Await user playtest; rewarded ads deferred. Changes not committed.
+Плейтест пользователем и финальная вкусовая правка.
 
 ## Open questions
 - none
@@ -20,3 +20,5 @@ Hints implemented on feature/hints: 3 per session, saved v4 budget and painted m
 | 2026-12-07 00:19 | 4 — Environment | Canvas brush refactor verified: MVP presenter, command processor, independent RGB model, ScriptableObject settings. 9/9 EditMode tests passed; PlayMode Canvas raycast, click, hold, RGB switch and stroke Undo passed. Unity console: zero errors/warnings. Preserved current radius 32 and 1 impact/sec. | User playtest in BrushGym: brush feel and visual feedback. No new mechanics until feedback. |
 | 2026-12-07 05:40 | 4 — Environment | Implemented pure CanvasViewport model, Input Actions adapter, clipped navigation, square rasterization and pixel hover tooltip. 19/19 EditMode tests passed. Runtime action/zoom/pan/paint/Undo checks passed; physical wheel and tooltip visually checked. Final console zero errors/warnings; Play Mode and temporary background overrides stopped. | User playtest: wheel zoom, MMB pan, precise 1px painting and colour hint. Touch gesture adapter remains future platform work; no mobile gesture implementation claimed. |
 | 2026-12-11 00:12 | 4 — Environment | Merged feature/eyedropper into master e47932e; designer reviewed hint mechanic; generated preview with 3 hints. No hint gameplay implementation. | User chooses hint limit and approves concept; then implementation on a separate feature branch. |
+| 2026-12-12 00:50 | 4 — Environment | VictoryWindow вынесен в production prefab; добавлены painterly celebration VFX, публичные состояния, Editor-only VictoryGym и автоматический тест. VictoryGym исключён из Build Settings. | Пользователь играет VictoryGym и оценивает темп эффектов; затем добавить выбранные звуки победы. |
+| 2026-12-12 01:19 | 4 — Environment | Победное окно пересобрано по утверждённому референсу; добавлен VFX freeze в VictoryGym, тест проходит. | Плейтест пользователем и финальная вкусовая правка. |

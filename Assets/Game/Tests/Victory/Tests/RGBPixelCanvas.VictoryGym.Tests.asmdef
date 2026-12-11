@@ -1,0 +1,8 @@
+{
+  "name": "RGBPixelCanvas.VictoryGym.Tests",
+  "rootNamespace": "RGBPixelCanvas.Tests",
+  "references": ["RGBPixelCanvas.Game"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

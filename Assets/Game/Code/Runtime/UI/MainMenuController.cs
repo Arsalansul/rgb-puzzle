@@ -16,6 +16,10 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private PuzzleCreationView creation;
         private readonly LocalizedString saveError = new LocalizedString("UI", "save.error");
         private bool loading;
+        private void Start()
+        {
+            if (GameLaunch.ConsumeGalleryRequest() && gallery) gallery.OpenCollection();
+        }
         public void Quit()
         {
             PlayerPrefs.Save();

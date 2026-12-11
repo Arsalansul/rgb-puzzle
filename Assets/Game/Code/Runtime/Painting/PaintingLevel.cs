@@ -16,8 +16,16 @@ namespace RGBPixelCanvas.Painting
     public static class GameLaunch
     {
         private static GameProgress pending;
+        private static bool openGallery;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() => pending = null;
+        private static void Reset() { pending = null; openGallery = false; }
+        public static void RequestGallery() => openGallery = true;
+        public static bool ConsumeGalleryRequest()
+        {
+            bool result = openGallery;
+            openGallery = false;
+            return result;
+        }
         public static void Set(GameProgress parameters)
         {
             if (parameters == null || !parameters.IsValid()) throw new System.ArgumentException("Invalid launch parameters");

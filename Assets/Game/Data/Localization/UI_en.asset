@@ -289,6 +289,31 @@ MonoBehaviour:
       painted pixels'
     m_Metadata:
       m_Items: []
+  - m_Id: 1658365317345280
+    m_Localized: '<color=#BE995FB3>Wheel</color><pos=145>Zoom
+
+      <color=#BE995FB3>MMB
+      + drag</color><pos=145>Pan
+
+      <color=#BE995FB3>TAB</color><pos=145>Compare'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662513022627840
+    m_Localized: RESTORATION COMPLETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662513039405056
+    m_Localized: The painting shines again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662513039405057
+    m_Localized: VIEW GALLERY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662513039405058
+    m_Localized: MAIN MENU
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

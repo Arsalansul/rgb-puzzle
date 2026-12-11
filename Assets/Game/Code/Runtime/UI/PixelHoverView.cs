@@ -60,7 +60,7 @@ namespace RGBPixelCanvas.UI
 
         private static string FormatRgb(Color color)
         {
-            return string.Format(CultureInfo.InvariantCulture, "{0:0.##},{1:0.##},{2:0.##}",
+            return string.Format(CultureInfo.InvariantCulture, "{0:0.00},{1:0.00},{2:0.00}",
                 color.r, color.g, color.b);
         }
 

@@ -14,6 +14,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private EyedropperView eyedropperView;
         [SerializeField] private EyedropperCursor eyedropperCursor;
         [SerializeField] private PixelHintView hintView;
+        [SerializeField] private VictoryView victoryView;
         private EyedropperTool eyedropper;
         private RgbCanvasModel model;
         private LocalPaintProcessor processor;
@@ -22,6 +23,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private TMPro.TMP_Text saveStatus;
         private GameProgress progress;
         private bool dirty;
+        private bool completed;
         private float nextSave;
         private readonly UnityEngine.Localization.LocalizedString saveError = new UnityEngine.Localization.LocalizedString("UI", "save.error");
 
@@ -68,7 +70,13 @@ namespace RGBPixelCanvas.UI
         }
         private void SaveHintChange() { dirty = true; SaveProgress(); }
         private void MarkColorDirty() { dirty = true; }
-        private void SaveAfterStroke() => SaveProgress();
+        private void SaveAfterStroke()
+        {
+            if (!SaveProgress() || completed) return;
+            if (!PuzzleCompletion.Measure(progress).IsComplete) return;
+            completed = true;
+            if (victoryView) victoryView.Show();
+        }
         public bool SaveProgress()
         {
             if (model == null || !dirty) return true;

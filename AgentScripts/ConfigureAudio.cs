@@ -87,7 +87,10 @@ public static class ConfigureAudio
             var audio = go.AddComponent<GameAudio>();
             go.AddComponent<AudioListener>();
             Set(audio, "musicA", Source("MusicA")); Set(audio, "musicB", Source("MusicB")); Set(audio, "effects", Source("Effects"));
-            var clips = AssetDatabase.FindAssets("t:AudioClip", new[]{"Assets/Game/Sound/Music"}).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p=>p).Select(AssetDatabase.LoadAssetAtPath<AudioClip>).ToArray();
+            var clips = AssetDatabase.FindAssets("t:AudioClip", new[]{"Assets/Game/Sound/Music"})
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(p => !p.EndsWith("victory_reveal.mp3", System.StringComparison.OrdinalIgnoreCase))
+                .OrderBy(p=>p).Select(AssetDatabase.LoadAssetAtPath<AudioClip>).ToArray();
             var so = new SerializedObject(audio); var list = so.FindProperty("music"); list.arraySize = clips.Length;
             for (int i=0;i<clips.Length;i++) list.GetArrayElementAtIndex(i).objectReferenceValue = clips[i]; so.ApplyModifiedPropertiesWithoutUndo();
             Set(audio, "uiClick", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Game/Sound/SFX/joe_bou_khalil-micro-transient-balloon-burst-a-procedural-sound-design-562337.mp3"));

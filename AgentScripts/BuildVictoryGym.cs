@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using RGBPixelCanvas.Tests;
 using RGBPixelCanvas.UI;
+using RGBPixelCanvas.Audio;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -23,6 +24,7 @@ public static class BuildVictoryGym
     {
         Directory.CreateDirectory("Assets/Game/Prefabs/UI");
         Directory.CreateDirectory("Assets/Game/Tests/Victory");
+        ConfigureVictoryAudio();
         var scene = EditorSceneManager.OpenScene(BrushScene, OpenSceneMode.Single);
         var view = Object.FindFirstObjectByType<VictoryView>(FindObjectsInactive.Include);
         if (!view) throw new System.InvalidOperationException("VictoryView not found in BrushGym.");
@@ -38,6 +40,59 @@ public static class BuildVictoryGym
         EditorBuildSettings.scenes = EditorBuildSettings.scenes.Where(x => x.path != GymScene).ToArray();
         AssetDatabase.SaveAssets();
         return new { prefab = PrefabPath, scene = GymScene, excludedFromBuild = true };
+    }
+
+    static void ConfigureVictoryAudio()
+    {
+        const string revealPath = "Assets/Game/Sound/Music/victory_reveal.mp3";
+        const string dustPath = "Assets/Game/Sound/SFX/gold_dust.mp3";
+        ConfigureImmediateClip(revealPath);
+        ConfigureImmediateClip(dustPath);
+
+        const string audioPrefabPath = "Assets/Game/Prefabs/GameAudio.prefab";
+        var root = PrefabUtility.LoadPrefabContents(audioPrefabPath);
+        try
+        {
+            var audio = root.GetComponent<GameAudio>();
+            if (!audio) throw new System.InvalidOperationException("GameAudio component not found.");
+            var revealSource = GetOrCreateAudioSource(root.transform, "VictoryRevealSource");
+            var dustSource = GetOrCreateAudioSource(root.transform, "GoldDustSource");
+            var so = new SerializedObject(audio);
+            Assign(so, "victoryReveal", AssetDatabase.LoadAssetAtPath<AudioClip>(revealPath));
+            Assign(so, "goldDust", AssetDatabase.LoadAssetAtPath<AudioClip>(dustPath));
+            Assign(so, "victoryRevealSource", revealSource);
+            Assign(so, "goldDustSource", dustSource);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, audioPrefabPath);
+        }
+        finally { PrefabUtility.UnloadPrefabContents(root); }
+    }
+
+    static void ConfigureImmediateClip(string path)
+    {
+        var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+        if (!importer) throw new System.InvalidOperationException($"Audio clip not imported: {path}");
+        var settings = importer.defaultSampleSettings;
+        settings.loadType = AudioClipLoadType.DecompressOnLoad;
+        settings.compressionFormat = AudioCompressionFormat.Vorbis;
+        settings.quality = .75f;
+        settings.preloadAudioData = true;
+        importer.defaultSampleSettings = settings;
+        importer.SaveAndReimport();
+    }
+
+    static AudioSource GetOrCreateAudioSource(Transform root, string name)
+    {
+        var child = root.Find(name);
+        if (!child)
+        {
+            var go = new GameObject(name);
+            child = go.transform; child.SetParent(root, false);
+        }
+        var source = child.GetComponent<AudioSource>();
+        if (!source) source = child.gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false; source.loop = false; source.spatialBlend = 0;
+        return source;
     }
 
     static void WireBrushController()
@@ -199,6 +254,12 @@ public static class BuildVictoryGym
     static void CreateGymScene()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        var audioPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/GameAudio.prefab");
+        var audioInstance = (GameObject)PrefabUtility.InstantiatePrefab(audioPrefab, scene);
+        audioInstance.name = "GameAudio";
+        var audioObject = new SerializedObject(audioInstance.GetComponent<GameAudio>());
+        audioObject.FindProperty("playMusic").boolValue = false;
+        audioObject.ApplyModifiedPropertiesWithoutUndo();
         var canvasGo = new GameObject("VictoryGymCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = canvasGo.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvasGo.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;

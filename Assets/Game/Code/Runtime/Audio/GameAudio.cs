@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace RGBPixelCanvas.Audio
@@ -9,9 +10,10 @@ namespace RGBPixelCanvas.Audio
         public const string MusicVolumeKey = "rgb.audio.music";
         public const string EffectsVolumeKey = "rgb.audio.effects";
         [SerializeField] private AudioClip[] music;
-        [SerializeField] private AudioClip uiClick, colorSwitch;
-        [SerializeField] private AudioSource musicA, musicB, effects;
+        [SerializeField] private AudioClip uiClick, colorSwitch, victoryReveal, goldDust;
+        [SerializeField] private AudioSource musicA, musicB, effects, victoryRevealSource, goldDustSource;
         [SerializeField, Min(.1f)] private float crossfadeSeconds = 3;
+        [SerializeField] private bool playMusic = true;
         public static GameAudio Instance { get; private set; }
         public float MusicVolume { get; private set; }
         public float EffectsVolume { get; private set; }
@@ -23,6 +25,7 @@ namespace RGBPixelCanvas.Audio
             public double Start, End, FadeIn, FadeOut;
         }
         private Voice current, next;
+        private Coroutine victoryRevealRoutine, goldDustRoutine;
         private readonly System.Random random = new System.Random();
         private bool started;
 
@@ -41,6 +44,8 @@ namespace RGBPixelCanvas.Audio
             MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumeKey, .5f));
             EffectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumeKey, .7f));
             effects.volume = EffectsVolume;
+            if (victoryRevealSource) victoryRevealSource.volume = EffectsVolume;
+            if (goldDustSource) goldDustSource.volume = EffectsVolume;
             current = new Voice { Source = musicA };
             next = new Voice { Source = musicB };
             AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged;
@@ -49,6 +54,7 @@ namespace RGBPixelCanvas.Audio
         private void Start()
         {
             if (Instance != this) return;
+            if (!playMusic) return;
             Restart();
         }
         private double Length(int index) => (double)music[index].samples / music[index].frequency;
@@ -105,9 +111,62 @@ namespace RGBPixelCanvas.Audio
             EffectsVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(EffectsVolumeKey, EffectsVolume);
             effects.volume = EffectsVolume;
+            if (victoryRevealSource) victoryRevealSource.volume = EffectsVolume;
+            if (goldDustSource) goldDustSource.volume = EffectsVolume;
         }
         public void PlayUiClick() { if (uiClick) effects.PlayOneShot(uiClick); }
         public void PlayColorSwitch() { if (colorSwitch) effects.PlayOneShot(colorSwitch); }
+        public void PlayVictoryCelebration()
+        {
+            if (victoryRevealSource && victoryReveal)
+            {
+                if (victoryRevealRoutine != null) StopCoroutine(victoryRevealRoutine);
+                victoryRevealRoutine = StartCoroutine(PlayTimed(victoryRevealSource, victoryReveal, 0,
+                    Mathf.Max(.1f, victoryReveal.length - .05f), 1.4f, .9f));
+            }
+            if (goldDustSource && goldDust)
+            {
+                if (goldDustRoutine != null) StopCoroutine(goldDustRoutine);
+                goldDustRoutine = StartCoroutine(PlayTimed(goldDustSource, goldDust, .12f, 1.65f, .3f, .72f));
+            }
+        }
+
+        public void StopVictoryCelebration(float fadeOut = .35f)
+        {
+            if (victoryRevealRoutine != null) StopCoroutine(victoryRevealRoutine);
+            if (goldDustRoutine != null) StopCoroutine(goldDustRoutine);
+            victoryRevealRoutine = victoryRevealSource && victoryRevealSource.isPlaying
+                ? StartCoroutine(FadeAndStop(victoryRevealSource, fadeOut)) : null;
+            goldDustRoutine = goldDustSource && goldDustSource.isPlaying
+                ? StartCoroutine(FadeAndStop(goldDustSource, fadeOut)) : null;
+        }
+
+        private IEnumerator FadeAndStop(AudioSource source, float duration)
+        {
+            float startVolume = source.volume;
+            for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                source.volume = startVolume * (1 - Mathf.Clamp01(elapsed / duration));
+                yield return null;
+            }
+            source.Stop(); source.clip = null;
+        }
+
+        private IEnumerator PlayTimed(AudioSource source, AudioClip clip, float delay, float duration, float fadeOut, float gain)
+        {
+            source.Stop(); source.clip = clip; source.volume = EffectsVolume * gain;
+            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+            source.Play();
+            float elapsed = 0;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float fade = elapsed > duration - fadeOut ? Mathf.Clamp01((duration - elapsed) / fadeOut) : 1;
+                source.volume = EffectsVolume * gain * fade;
+                yield return null;
+            }
+            source.Stop(); source.clip = null;
+        }
         private void OnAudioConfigurationChanged(bool deviceChanged) { if (started) Restart(); }
         private void OnApplicationPause(bool paused) { if (paused && Instance == this) PlayerPrefs.Save(); }
         private void OnApplicationQuit() { if (Instance == this) PlayerPrefs.Save(); }
@@ -115,6 +174,8 @@ namespace RGBPixelCanvas.Audio
         {
             if (Instance != this) return;
             AudioSettings.OnAudioConfigurationChanged -= OnAudioConfigurationChanged;
+            if (victoryRevealSource) victoryRevealSource.Stop();
+            if (goldDustSource) goldDustSource.Stop();
             Instance = null;
         }
     }

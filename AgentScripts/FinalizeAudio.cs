@@ -12,7 +12,9 @@ public static class FinalizeAudio
         AssetDatabase.Refresh();
         foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[]{"Assets/Game/Sound/Music"}))
         {
-            var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+            var clipPath = AssetDatabase.GUIDToAssetPath(guid);
+            if (clipPath.EndsWith("victory_reveal.mp3", StringComparison.OrdinalIgnoreCase)) continue;
+            var importer = (AudioImporter)AssetImporter.GetAtPath(clipPath);
             var settings = importer.defaultSampleSettings;
             settings.loadType = AudioClipLoadType.Streaming;
             importer.defaultSampleSettings = settings;

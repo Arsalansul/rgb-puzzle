@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using RGBPixelCanvas.Input;
 using RGBPixelCanvas.Painting;
+using RGBPixelCanvas.Audio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -70,6 +71,7 @@ namespace RGBPixelCanvas.UI
             overlay.SetActive(true);
             overlay.transform.SetAsLastSibling();
             State = VictoryRevealState.Celebrating;
+            if (GameAudio.Instance) GameAudio.Instance.PlayVictoryCelebration();
             reveal = StartCoroutine(Reveal());
         }
 
@@ -241,10 +243,16 @@ namespace RGBPixelCanvas.UI
         private void OpenGallery()
         {
             GalleryRequested?.Invoke(); if (!navigateOnClick) return;
+            if (GameAudio.Instance) GameAudio.Instance.StopVictoryCelebration();
             GameLaunch.RequestGallery(); SceneManager.LoadScene("MainMenu");
         }
 
-        private void OpenMenu() { MenuRequested?.Invoke(); if (navigateOnClick) SceneManager.LoadScene("MainMenu"); }
+        private void OpenMenu()
+        {
+            MenuRequested?.Invoke(); if (!navigateOnClick) return;
+            if (GameAudio.Instance) GameAudio.Instance.StopVictoryCelebration();
+            SceneManager.LoadScene("MainMenu");
+        }
         private static float EaseOut(float t) => 1 - Mathf.Pow(1 - t, 3);
         private static float Pulse(float t, float start, float length) => Mathf.Sin(Mathf.Clamp01((t - start) / length) * Mathf.PI);
         private static void SetAlpha(Graphic graphic, float alpha) { if (!graphic) return; var c = graphic.color; c.a = alpha; graphic.color = c; }

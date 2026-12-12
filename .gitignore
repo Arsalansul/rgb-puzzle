@@ -47,3 +47,13 @@ MemoryCaptures/
 *.mdb
 *.opendb
 *.VC.db
+
+# Generated Addressables build artifacts (source settings remain tracked)
+/Assets/Game/Data/Addressables/*/addressables_content_state.bin*
+/Assets/Game/Data/Addressables/Windows/
+/Assets/Game/Data/Addressables/Windows.meta
+/Assets/Game/Data/Addressables/link.xml
+/Assets/Game/Data/Addressables/link.xml.meta
+
+# Local Scriptable Build Pipeline cache preferences
+/ProjectSettings/ScriptableBuildPipeline.json

@@ -15,6 +15,6 @@ MonoBehaviour:
   canvasSize: 10
   pixelSize: 1
   amount: 1
-  impactsPerSecond: 10
+  impactsPerSecond: 20
   undoLimit: 0
   underpaintingBrightness: 0

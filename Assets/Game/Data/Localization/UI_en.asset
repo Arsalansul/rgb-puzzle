@@ -314,6 +314,66 @@ MonoBehaviour:
     m_Localized: MAIN MENU
     m_Metadata:
       m_Items: []
+  - m_Id: 1735037492260864
+    m_Localized: Brush strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1735037592924160
+    m_Localized: For RGB channels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737252344819712
+    m_Localized: Bandage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737253351452672
+    m_Localized: Cherries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737254425194496
+    m_Localized: Strawberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737255318581248
+    m_Localized: Pink ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737256463626240
+    m_Localized: Little penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737257327652864
+    m_Localized: Music note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737258250399744
+    m_Localized: Warning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737259139592192
+    m_Localized: Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260028784640
+    m_Localized: Love message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260959920128
+    m_Localized: Basketball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737262230794240
+    m_Localized: Daisy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737263291953152
+    m_Localized: Corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737264474746880
+    m_Localized: Jellyfish
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

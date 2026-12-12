@@ -11,6 +11,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private CanvasTextureView canvasView;
         [SerializeField] private CanvasPointerInput pointerInput;
         [SerializeField] private BrushPaletteView paletteView;
+        [SerializeField] private BrushStrengthView strengthView;
         [SerializeField] private EyedropperView eyedropperView;
         [SerializeField] private EyedropperCursor eyedropperCursor;
         [SerializeField] private PixelHintView hintView;
@@ -38,6 +39,7 @@ namespace RGBPixelCanvas.UI
                 return;
             }
             if (victoryView) victoryView.Configure(navigationInput, pointerInput, referencePreview);
+            if (strengthView) strengthView.Initialize(settings.Amount);
             progress = GameLaunch.Consume(defaultLevel);
             model = progress.CreateModel();
             progress.Hints.Refresh(model, progress.Puzzle);
@@ -58,6 +60,11 @@ namespace RGBPixelCanvas.UI
             if (model != null)
             {
                 presenter = new BrushPresenter(model, processor, pointerInput, paletteView, settings, progress.Palette, eyedropper);
+                if (strengthView)
+                {
+                    presenter.SetStrength(strengthView.Value);
+                    strengthView.Changed += ChangeStrength;
+                }
                 pointerInput.StrokeEnded += SaveAfterStroke;
             }
         }
@@ -66,6 +73,7 @@ namespace RGBPixelCanvas.UI
             presenter?.Tick(Time.unscaledDeltaTime);
             if (dirty && Time.unscaledTime >= nextSave) SaveProgress();
         }
+        private void ChangeStrength(int value) => presenter?.SetStrength(value);
         private void MarkDirty(PixelRegion region)
         {
             dirty = true;
@@ -108,6 +116,7 @@ namespace RGBPixelCanvas.UI
         private void OnDisable()
         {
             pointerInput?.CancelStroke();
+            if (strengthView) strengthView.Changed -= ChangeStrength;
             presenter?.Dispose(); presenter = null;
             if (pointerInput) pointerInput.StrokeEnded -= SaveAfterStroke;
             SaveProgress();

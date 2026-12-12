@@ -329,6 +329,66 @@ MonoBehaviour:
     m_Localized: "\u0412 \u041C\u0415\u041D\u042E"
     m_Metadata:
       m_Items: []
+  - m_Id: 1735037492260864
+    m_Localized: "\u0421\u0438\u043B\u0430 \u043A\u0438\u0441\u0442\u0438"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1735037592924160
+    m_Localized: "\u0414\u043B\u044F \u043A\u0430\u043D\u0430\u043B\u043E\u0432 RGB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737252344819712
+    m_Localized: "\u041F\u043B\u0430\u0441\u0442\u044B\u0440\u044C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737253351452672
+    m_Localized: "\u0412\u0438\u0448\u043D\u044F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737254425194496
+    m_Localized: "\u041A\u043B\u0443\u0431\u043D\u0438\u043A\u0430"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737255318581248
+    m_Localized: "\u041F\u0440\u0438\u0432\u0438\u0434\u0435\u043D\u0438\u0435"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737256463626240
+    m_Localized: "\u041F\u0438\u043D\u0433\u0432\u0438\u043D-\u043C\u0430\u043B\u044B\u0448"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737257327652864
+    m_Localized: "\u041D\u043E\u0442\u0430"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737258250399744
+    m_Localized: "\u0412\u043D\u0438\u043C\u0430\u043D\u0438\u0435!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737259139592192
+    m_Localized: "\u0417\u0432\u0435\u0437\u0434\u0430"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260028784640
+    m_Localized: "\u041F\u043E\u0441\u043B\u0430\u043D\u0438\u0435"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260959920128
+    m_Localized: "\u0411\u0430\u0441\u043A\u0435\u0442\u0431\u043E\u043B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737262230794240
+    m_Localized: "\u0420\u043E\u043C\u0430\u0448\u043A\u0430"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737263291953152
+    m_Localized: "\u041A\u0443\u043A\u0443\u0440\u0443\u0437\u0430"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737264474746880
+    m_Localized: "\u041C\u0435\u0434\u0443\u0437\u0430"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

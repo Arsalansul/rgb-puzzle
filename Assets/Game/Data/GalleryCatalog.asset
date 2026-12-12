@@ -21,3 +21,29 @@ MonoBehaviour:
     target: {fileID: 2800000, guid: fc30e7a7f73f9b64dbb8c0284bf2490a, type: 3}
   - titleKey: gallery.reindeer
     target: {fileID: 2800000, guid: 3cf41ba2b64312149af73f9fc0b9f488, type: 3}
+  - titleKey: gallery.bandage
+    target: {fileID: 2800000, guid: 6dcf7f0e7e22e0346b8edef048aba871, type: 3}
+  - titleKey: gallery.cherries
+    target: {fileID: 2800000, guid: cc7f2efc3fe3e1f4ab1e8349d838bb64, type: 3}
+  - titleKey: gallery.strawberry
+    target: {fileID: 2800000, guid: fc3ffdddc544b0f4880fc23f9d72fef3, type: 3}
+  - titleKey: gallery.pink-ghost
+    target: {fileID: 2800000, guid: f211d631969307c41a1598d6f3641191, type: 3}
+  - titleKey: gallery.little-penguin
+    target: {fileID: 2800000, guid: 5d2921666b3fb6e4cb536bd7bab236ea, type: 3}
+  - titleKey: gallery.music-note
+    target: {fileID: 2800000, guid: 3a455d84259a36442ad994035f3ae615, type: 3}
+  - titleKey: gallery.warning
+    target: {fileID: 2800000, guid: f513bb66bce70074a90573795692afba, type: 3}
+  - titleKey: gallery.star
+    target: {fileID: 2800000, guid: 825cbb94fdd884e428c70b8bfadb2c72, type: 3}
+  - titleKey: gallery.love-message
+    target: {fileID: 2800000, guid: cf76dc5b6327dff48be49a51fae73c27, type: 3}
+  - titleKey: gallery.basketball
+    target: {fileID: 2800000, guid: 41e4bed649386cc42b45ae48c8798a52, type: 3}
+  - titleKey: gallery.daisy
+    target: {fileID: 2800000, guid: 9a88774faf56acc4b891083cbe6dd4b5, type: 3}
+  - titleKey: gallery.corn
+    target: {fileID: 2800000, guid: 4f99a7c9f8d81774293a7c6ee1031bcb, type: 3}
+  - titleKey: gallery.jellyfish
+    target: {fileID: 2800000, guid: 2ebf82c1b46a86d4aa0e03db3844abd1, type: 3}

@@ -22,12 +22,15 @@ namespace RGBPixelCanvas.UI
         private bool colorStroke;
         private MixedColor strokeColor;
         private PaintChannel channel = PaintChannel.Blue;
+        private int strength;
+        public int Strength => strength;
         public BrushPresenter(RgbCanvasModel model, IPaintCommandProcessor processor,
             CanvasPointerInput input, BrushPaletteView palette, BrushSettings settings,
             MixedPalette colors = null, EyedropperTool eyedropper = null)
         {
             this.model = model; this.processor = processor; this.input = input;
             this.palette = palette; this.settings = settings;
+            strength = Mathf.Clamp(settings.Amount, 1, 100);
             this.colors = colors; this.eyedropper = eyedropper;
             if (colors != null) colors.Changed += ToolChanged;
             if (eyedropper != null) eyedropper.Changed += ToolChanged;
@@ -78,7 +81,14 @@ namespace RGBPixelCanvas.UI
                 processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, strokeColor));
                 return;
             }
-            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, settings.Amount * input.StrokeDirection));
+            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, strength * input.StrokeDirection));
+        }
+        public void SetStrength(int value)
+        {
+            value = Mathf.Clamp(value, 1, 100);
+            if (strength == value) return;
+            input.CancelStroke();
+            strength = value;
         }
         private void End()
         {

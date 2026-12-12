@@ -295,6 +295,66 @@ MonoBehaviour:
     m_Key: completion.menu
     m_Metadata:
       m_Items: []
+  - m_Id: 1735037492260864
+    m_Key: brush.strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1735037592924160
+    m_Key: brush.strengthHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737252344819712
+    m_Key: gallery.bandage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737253351452672
+    m_Key: gallery.cherries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737254425194496
+    m_Key: gallery.strawberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737255318581248
+    m_Key: gallery.pink-ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737256463626240
+    m_Key: gallery.little-penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737257327652864
+    m_Key: gallery.music-note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737258250399744
+    m_Key: gallery.warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737259139592192
+    m_Key: gallery.star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260028784640
+    m_Key: gallery.love-message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737260959920128
+    m_Key: gallery.basketball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737262230794240
+    m_Key: gallery.daisy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737263291953152
+    m_Key: gallery.corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1737264474746880
+    m_Key: gallery.jellyfish
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -84,9 +84,18 @@ namespace RGBPixelCanvas.UI
         }
         private void Browse()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            WebImagePicker.Pick(file =>
+            {
+                if (!this || !isActiveAndEnabled || !IsOpen) return;
+                if (file != null) LoadImage(file);
+                else { errorKey = "create.error"; RefreshText(); }
+            });
+#else
             try { string selected = picker.Pick(); if (!string.IsNullOrEmpty(selected)) LoadImage(selected); }
             catch (PlatformNotSupportedException) { errorKey = "create.pickerUnavailable"; RefreshText(); }
             catch (IOException) { errorKey = "create.error"; RefreshText(); }
+#endif
         }
         public void LoadImage(string file)
         {

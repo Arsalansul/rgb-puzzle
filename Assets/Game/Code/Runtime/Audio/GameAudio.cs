@@ -1,5 +1,8 @@
 using System.Collections;
 using UnityEngine;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using UnityEngine.InputSystem;
+#endif
 
 namespace RGBPixelCanvas.Audio
 {
@@ -28,6 +31,10 @@ namespace RGBPixelCanvas.Audio
         private Coroutine victoryRevealRoutine, goldDustRoutine;
         private readonly System.Random random = new System.Random();
         private bool started;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private int webTrack = -1;
+        private float webPlaybackCheckAt;
+#endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetInstance() => Instance = null;
@@ -38,7 +45,11 @@ namespace RGBPixelCanvas.Audio
             if (!musicA || !musicB || !effects || music == null || music.Length == 0)
             { Debug.LogError("GameAudio requires two music sources, an effects source and a playlist.", this); enabled = false; return; }
             foreach (var clip in music)
+#if UNITY_WEBGL && !UNITY_EDITOR
+                if (!clip)
+#else
                 if (!clip || !(clip.length > 0) || float.IsInfinity(clip.length))
+#endif
                 { Debug.LogError("GameAudio playlist contains a clip without a valid duration.", this); enabled = false; return; }
             Instance = this;
             DontDestroyOnLoad(gameObject);
@@ -54,9 +65,11 @@ namespace RGBPixelCanvas.Audio
 
         private void Start()
         {
+#if !UNITY_WEBGL || UNITY_EDITOR
             if (Instance != this) return;
             if (!playMusic) return;
             Restart();
+#endif
         }
         private double Length(int index) => music[index].length;
         private void Restart()
@@ -88,6 +101,20 @@ namespace RGBPixelCanvas.Audio
         private void Update()
         {
             if (Instance != this || !playMusic) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (webTrack < 0 && Mouse.current?.leftButton.wasPressedThisFrame != true
+                && Keyboard.current?.anyKey.wasPressedThisFrame != true
+                && Touchscreen.current?.primaryTouch.press.wasPressedThisFrame != true)
+                return;
+            if (!musicA.isPlaying && Time.unscaledTime >= webPlaybackCheckAt)
+            {
+                webTrack = MusicPlaybackRules.NextTrack(music.Length, webTrack, random);
+                musicA.clip = music[webTrack];
+                musicA.volume = MusicVolume;
+                musicA.Play();
+                webPlaybackCheckAt = Time.unscaledTime + 2f;
+            }
+#else
             double now = AudioSettings.dspTime;
             if (double.IsNaN(now) || double.IsInfinity(now)) return;
             if (!started) { Restart(); return; }
@@ -99,6 +126,7 @@ namespace RGBPixelCanvas.Audio
                 QueueNext();
             }
             ApplyMusicVolume(now);
+#endif
         }
         private void ApplyMusicVolume(double now)
         {
@@ -110,7 +138,11 @@ namespace RGBPixelCanvas.Audio
         {
             MusicVolume = NormalizeMusicVolume(value);
             PlayerPrefs.SetFloat(MusicVolumeKey, MusicVolume);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            musicA.volume = MusicVolume;
+#else
             if (started) ApplyMusicVolume(AudioSettings.dspTime);
+#endif
         }
         private static float NormalizeMusicVolume(float value)
             => float.IsNaN(value) ? .5f : Mathf.Clamp01(value);

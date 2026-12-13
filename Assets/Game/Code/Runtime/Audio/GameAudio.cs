@@ -34,6 +34,7 @@ namespace RGBPixelCanvas.Audio
 #if UNITY_WEBGL && !UNITY_EDITOR
         private int webTrack = -1;
         private float webPlaybackCheckAt;
+        private bool webMusicPaused;
 #endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -102,6 +103,7 @@ namespace RGBPixelCanvas.Audio
         {
             if (Instance != this || !playMusic) return;
 #if UNITY_WEBGL && !UNITY_EDITOR
+            if (!Application.isFocused || webMusicPaused) return;
             if (webTrack < 0 && Mouse.current?.leftButton.wasPressedThisFrame != true
                 && Keyboard.current?.anyKey.wasPressedThisFrame != true
                 && Touchscreen.current?.primaryTouch.press.wasPressedThisFrame != true)
@@ -208,6 +210,23 @@ namespace RGBPixelCanvas.Audio
             source.Stop(); source.clip = null;
         }
         private void OnAudioConfigurationChanged(bool deviceChanged) { if (started) Restart(); }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private void OnApplicationFocus(bool focused)
+        {
+            if (Instance != this || webTrack < 0) return;
+            if (!focused && !webMusicPaused)
+            {
+                musicA.Pause();
+                webMusicPaused = true;
+            }
+            else if (focused && webMusicPaused)
+            {
+                musicA.UnPause();
+                webMusicPaused = false;
+                webPlaybackCheckAt = Time.unscaledTime + 2f;
+            }
+        }
+#endif
         private void OnApplicationPause(bool paused) { if (paused && Instance == this) PlayerPrefs.Save(); }
         private void OnApplicationQuit() { if (Instance == this) PlayerPrefs.Save(); }
         private void OnDestroy()

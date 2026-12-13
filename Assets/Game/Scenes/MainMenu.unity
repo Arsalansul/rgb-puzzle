@@ -16474,7 +16474,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RGB Atelier
+  m_text: RGB Puzzle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c048d0904220ee04781d7623885cd4b0, type: 2}
   m_sharedMaterial: {fileID: 1402621549459110423, guid: c048d0904220ee04781d7623885cd4b0, type: 2}

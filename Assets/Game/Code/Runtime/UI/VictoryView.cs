@@ -49,14 +49,6 @@ namespace RGBPixelCanvas.UI
             navigateOnClick = enableNavigation;
         }
 
-        private void Awake()
-        {
-            if (!overlay) overlay = gameObject;
-            EnsureButtonGroup();
-            BuildParticles();
-            HideImmediate();
-        }
-
         private void OnEnable()
         {
             if (galleryButton) galleryButton.onClick.AddListener(OpenGallery);

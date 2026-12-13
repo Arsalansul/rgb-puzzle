@@ -38,10 +38,11 @@ namespace RGBPixelCanvas.Audio
             if (!musicA || !musicB || !effects || music == null || music.Length == 0)
             { Debug.LogError("GameAudio requires two music sources, an effects source and a playlist.", this); enabled = false; return; }
             foreach (var clip in music)
-                if (!clip || clip.samples <= 0) { Debug.LogError("GameAudio playlist contains an invalid clip.", this); enabled = false; return; }
+                if (!clip || !(clip.length > 0) || float.IsInfinity(clip.length))
+                { Debug.LogError("GameAudio playlist contains a clip without a valid duration.", this); enabled = false; return; }
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumeKey, .5f));
+            MusicVolume = NormalizeMusicVolume(PlayerPrefs.GetFloat(MusicVolumeKey, .5f));
             EffectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumeKey, .7f));
             effects.volume = EffectsVolume;
             if (victoryRevealSource) victoryRevealSource.volume = EffectsVolume;
@@ -57,13 +58,15 @@ namespace RGBPixelCanvas.Audio
             if (!playMusic) return;
             Restart();
         }
-        private double Length(int index) => (double)music[index].samples / music[index].frequency;
+        private double Length(int index) => music[index].length;
         private void Restart()
         {
             current.Source.Stop(); next.Source.Stop();
             int index = MusicPlaybackRules.NextTrack(music.Length, -1, random);
             // Give the streaming decoder time to open and buffer the first track.
-            Schedule(current, index, AudioSettings.dspTime + 1.0, .5);
+            double now = AudioSettings.dspTime;
+            if (double.IsNaN(now) || double.IsInfinity(now)) { started = false; return; }
+            Schedule(current, index, now + 1.0, .5);
             QueueNext();
             started = true;
         }
@@ -84,8 +87,10 @@ namespace RGBPixelCanvas.Audio
         }
         private void Update()
         {
-            if (Instance != this || !started) return;
+            if (Instance != this || !playMusic) return;
             double now = AudioSettings.dspTime;
+            if (double.IsNaN(now) || double.IsInfinity(now)) return;
+            if (!started) { Restart(); return; }
             if (now >= next.End) { Restart(); return; } // Recover after a long suspended update loop.
             if (now >= current.End)
             {
@@ -97,15 +102,18 @@ namespace RGBPixelCanvas.Audio
         }
         private void ApplyMusicVolume(double now)
         {
+            if (double.IsNaN(now) || double.IsInfinity(now)) return;
             current.Source.volume = MusicVolume * MusicPlaybackRules.Gain(now, current.Start, current.End, current.FadeIn, current.FadeOut);
             next.Source.volume = MusicVolume * MusicPlaybackRules.Gain(now, next.Start, next.End, next.FadeIn, next.FadeOut);
         }
         public void SetMusicVolume(float value)
         {
-            MusicVolume = Mathf.Clamp01(value);
+            MusicVolume = NormalizeMusicVolume(value);
             PlayerPrefs.SetFloat(MusicVolumeKey, MusicVolume);
             if (started) ApplyMusicVolume(AudioSettings.dspTime);
         }
+        private static float NormalizeMusicVolume(float value)
+            => float.IsNaN(value) ? .5f : Mathf.Clamp01(value);
         public void SetEffectsVolume(float value)
         {
             EffectsVolume = Mathf.Clamp01(value);

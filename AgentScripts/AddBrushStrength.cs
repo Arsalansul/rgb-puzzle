@@ -36,7 +36,6 @@ public static class AddBrushStrength
         var min=Text("Minimum",root,new Vector2(-53,-46),new Vector2(28,24),17,font);min.text="1";
         var max=Text("Maximum",root,new Vector2(48,-46),new Vector2(42,24),17,font);max.text="100";
         var hint=Text("Hint",root,new Vector2(0,-69),new Vector2(138,24),17,font);
-        Image("Divider",root,new Vector2(0,78),new Vector2(116,1),new Color32(120,91,55,180));
         var view=root.gameObject.AddComponent<BrushStrengthView>();var so=new SerializedObject(view);
         so.FindProperty("slider").objectReferenceValue=slider;so.FindProperty("valueLabel").objectReferenceValue=value;so.ApplyModifiedPropertiesWithoutUndo();
         so=new SerializedObject(controller);so.FindProperty("strengthView").objectReferenceValue=view;so.ApplyModifiedPropertiesWithoutUndo();

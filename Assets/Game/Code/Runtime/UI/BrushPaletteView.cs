@@ -13,6 +13,8 @@ namespace RGBPixelCanvas.UI
         public event Action<PaintChannel> ChannelRequested;
         public event Action<PaintChannel> ChannelChanged;
         private PaintChannel shownChannel;
+        public Color ChannelColor => shownChannel == PaintChannel.Red ? Color.red :
+            shownChannel == PaintChannel.Green ? Color.green : Color.blue;
         private bool hasShownChannel;
         public bool IsConfigured => redButton && greenButton && blueButton;
         private void OnEnable()

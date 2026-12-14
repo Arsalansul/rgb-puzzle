@@ -45,7 +45,7 @@ namespace RGBPixelCanvas.UI
             progress.Hints.Refresh(model, progress.Puzzle);
             progress.Hints.Changed += SaveHintChange;
             eyedropper = new EyedropperTool(progress.Palette);
-            if (eyedropperCursor) eyedropperCursor.Initialize(eyedropper);
+            if (eyedropperCursor) eyedropperCursor.Initialize(eyedropper, paletteView, progress.Palette);
             progress.Palette.Changed += MarkColorDirty;
             if (eyedropperView) eyedropperView.Initialize(progress.Palette, eyedropper);
             processor = new LocalPaintProcessor(model, settings.UndoLimit, progress.Puzzle);

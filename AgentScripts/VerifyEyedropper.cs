@@ -119,7 +119,7 @@ public static class VerifyEyedropper
         var cursor=host.GetComponent<EyedropperCursor>();var tool=Field<EyedropperTool>(host,"eyedropper");
         var surface=Field<CanvasPointerInput>(host,"pointerInput");var rect=(RectTransform)surface.transform;
         UnityEngine.Canvas.ForceUpdateCanvases();var center=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
-        tool.Cancel();cursor.UpdatePointer(center,true);Check(!cursor.IsShowing,"Inactive tool cursor");
+        tool.Cancel();cursor.UpdatePointer(center,true);Check(cursor.IsBrushShowing,"Missing brush cursor");
         tool.Toggle();cursor.UpdatePointer(center,true);Check(cursor.IsShowing,"Missing cursor on canvas");
         cursor.UpdatePointer(new Vector2(-50,-50),true);Check(!cursor.IsShowing&&tool.IsPicking,"Leaving canvas canceled tool or kept cursor");
         cursor.UpdatePointer(center,true);Check(cursor.IsShowing,"Reentry failed");

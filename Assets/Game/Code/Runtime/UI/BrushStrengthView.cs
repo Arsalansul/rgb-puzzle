@@ -39,7 +39,7 @@ namespace RGBPixelCanvas.UI
         private void SavePreference()
         {
             if (!preferenceChanged) return;
-            PlayerPrefs.Save();
+            GamePreferences.Save();
             preferenceChanged = false;
         }
         private void OnDisable() { slider.onValueChanged.RemoveListener(Change); SavePreference(); }

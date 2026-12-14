@@ -13,7 +13,53 @@ namespace RGBPixelCanvas.Painting
         private readonly string path;
         private string Root => Path.GetDirectoryName(Path.GetFullPath(path));
         public ProgressRepository(string path) { this.path = path; }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        internal const string WebRoot = "/idbfs/arsalansul-rgb-puzzle";
+        private static ProgressRepository web;
+        public static ProgressRepository Local
+        {
+            get
+            {
+                if (web != null) return web;
+                web = new ProgressRepository(Path.Combine(WebRoot, "progress-v2.json"));
+                try { web.ImportWebSessions("/idbfs"); }
+                catch (Exception e) { Debug.LogWarning("Web save recovery failed: " + e.Message); }
+                return web;
+            }
+        }
+#else
         public static ProgressRepository Local => new ProgressRepository(Path.Combine(Application.persistentDataPath, "progress-v2.json"));
+#endif
+
+        // Unity mounts all URL hashes under the same IDBFS root. Never move or delete originals.
+        public void ImportWebSessions(string mount)
+        {
+            var candidates = new List<(ProgressRepository source, SavedPuzzleSession item)>();
+            foreach (string folder in Directory.EnumerateDirectories(mount))
+            {
+                if (!Guid.TryParseExact(Path.GetFileName(folder), "N", out _)) continue;
+                var source = new ProgressRepository(Path.Combine(folder, "progress-v2.json"));
+                if (!File.Exists(source.path) && !File.Exists(source.path + ".bak")) continue;
+                candidates.AddRange(source.ListSessions().Select(item => (source, item)));
+            }
+
+            // Existing saves take priority, including when a previous import was interrupted.
+            bool select = !TryLoad(out _);
+            foreach (var candidate in candidates.OrderByDescending(c => c.item.UpdatedUtc))
+            {
+                string id = candidate.item.SessionId;
+                string file = Path.Combine(Root, "sessions", id + ".rgb");
+                if (File.Exists(file) || File.Exists(file + ".bak")) continue;
+                if (!candidate.source.TryLoadSession(id, out var progress)) continue;
+                SaveSnapshot(progress);
+                File.SetLastWriteTimeUtc(file, candidate.item.UpdatedUtc);
+                if (select)
+                {
+                    SetCurrent(progress);
+                    select = false;
+                }
+            }
+        }
         [Serializable] private sealed class Pointer { public int version = 2; public string sessionId; }
         [Serializable] private sealed class Legacy { public int version; public int width, height; public Color32[] reference; public int[] channels; }
         public bool TryLoad(out GameProgress progress)
@@ -134,7 +180,7 @@ namespace RGBPixelCanvas.Painting
             }
             catch (Exception e) when (IsReadFailure(e)) { return false; }
         }
-        private static bool IsReadFailure(Exception e) => e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is OverflowException;
+        private static bool IsReadFailure(Exception e) => e is InvalidDataException || e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is OverflowException;
         private static MixedColor ReadColor(BinaryReader reader) => new MixedColor(reader.ReadByte(), reader.ReadByte(), reader.ReadByte());
         private static void WriteColor(BinaryWriter writer, MixedColor color)
         { writer.Write(color.R); writer.Write(color.G); writer.Write(color.B); }
@@ -152,6 +198,11 @@ namespace RGBPixelCanvas.Painting
             }
         }
         public void Save(GameProgress progress)
+        {
+            SaveSnapshot(progress);
+            SetCurrent(progress);
+        }
+        private void SaveSnapshot(GameProgress progress)
         {
             if (progress == null || !progress.IsValid()) throw new ArgumentException("Invalid progress");
             Directory.CreateDirectory(Path.Combine(Root, "puzzles")); Directory.CreateDirectory(Path.Combine(Root, "sessions"));
@@ -177,6 +228,9 @@ namespace RGBPixelCanvas.Painting
                 writer.Write(progress.Hints.ActivePixel);
                 writer.Write(progress.Painted);
             });
+        }
+        private void SetCurrent(GameProgress progress)
+        {
             string json = JsonUtility.ToJson(new Pointer { sessionId = progress.SessionId });
             if (!File.Exists(path) || File.ReadAllText(path) != json)
             { File.WriteAllText(path + ".tmp", json); Replace(path); }

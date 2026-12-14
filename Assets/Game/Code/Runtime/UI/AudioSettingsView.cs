@@ -29,7 +29,7 @@ namespace RGBPixelCanvas.UI
         {
             musicSlider.onValueChanged.RemoveListener(ChangeMusic);
             effectsSlider.onValueChanged.RemoveListener(ChangeEffects);
-            PlayerPrefs.Save();
+            GamePreferences.Save();
         }
     }
 }

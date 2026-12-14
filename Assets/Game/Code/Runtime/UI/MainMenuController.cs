@@ -22,7 +22,7 @@ namespace RGBPixelCanvas.UI
         }
         public void Quit()
         {
-            PlayerPrefs.Save();
+            GamePreferences.Save();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

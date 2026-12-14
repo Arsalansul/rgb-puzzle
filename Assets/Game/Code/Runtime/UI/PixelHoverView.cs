@@ -13,7 +13,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private RectTransform highlight, tooltip;
         [SerializeField] private TMP_Text label;
         [SerializeField] private Image currentSwatch, targetSwatch;
-        private const string RatiosKey = "settings.showColorRatios";
+        internal const string RatiosKey = "settings.showColorRatios";
         private static bool? showRatios;
         internal static bool ShowRatios
         {

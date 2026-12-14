@@ -227,8 +227,8 @@ namespace RGBPixelCanvas.Audio
             }
         }
 #endif
-        private void OnApplicationPause(bool paused) { if (paused && Instance == this) PlayerPrefs.Save(); }
-        private void OnApplicationQuit() { if (Instance == this) PlayerPrefs.Save(); }
+        private void OnApplicationPause(bool paused) { if (paused && Instance == this) GamePreferences.Save(); }
+        private void OnApplicationQuit() { if (Instance == this) GamePreferences.Save(); }
         private void OnDestroy()
         {
             if (Instance != this) return;

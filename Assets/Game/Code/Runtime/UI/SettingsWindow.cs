@@ -81,7 +81,7 @@ namespace RGBPixelCanvas.UI
             input.IsSuspended = false;
             if (paintInput) paintInput.SetModalBlocked(false);
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
-            PlayerPrefs.Save();
+            GamePreferences.Save();
         }
 
         private void SelectRussian() => SelectLanguage("ru");
@@ -90,7 +90,12 @@ namespace RGBPixelCanvas.UI
         {
             if (!LocalizationSettings.InitializationOperation.IsDone) return;
             var locale = LocalizationSettings.AvailableLocales.GetLocale(code);
-            if (locale) LocalizationSettings.SelectedLocale = locale;
+            if (!locale) return;
+            LocalizationSettings.SelectedLocale = locale;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PlayerPrefs.SetString("rgb.language", code);
+            GamePreferences.Save();
+#endif
         }
 
         private void RefreshLanguage(Locale locale)

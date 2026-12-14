@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using RGBPixelCanvas.Input;
 using RGBPixelCanvas.Painting;
 using RGBPixelCanvas.Audio;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -33,6 +35,7 @@ namespace RGBPixelCanvas.UI
         private CanvasPointerInput paintInput;
         private ReferencePreviewController preview;
         private Coroutine reveal;
+        private Button collapseButton, restoreButton;
         private bool navigateOnClick = true;
 
         public VictoryRevealState State { get; private set; } = VictoryRevealState.Hidden;
@@ -187,6 +190,7 @@ namespace RGBPixelCanvas.UI
         {
             reveal = null; State = VictoryRevealState.Open;
             galleryButton.interactable = menuButton.interactable = true;
+            collapseButton.gameObject.SetActive(true);
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(galleryButton.gameObject);
             RevealCompleted?.Invoke();
         }
@@ -216,6 +220,67 @@ namespace RGBPixelCanvas.UI
             if (!overlay) overlay = gameObject;
             EnsureButtonGroup();
             BuildParticles();
+            if (!collapseButton)
+            {
+                collapseButton = CreateViewButton("CollapseVictory", panel, Vector2.one,
+                    new Vector2(-24, -24), Collapse);
+                restoreButton = CreateViewButton("RestoreVictory", overlay.transform, Vector2.right,
+                    new Vector2(-24, 24), Restore);
+            }
+
+            bool russian = LocalizationSettings.SelectedLocale?.Identifier.Code.StartsWith("ru", StringComparison.OrdinalIgnoreCase) == true;
+            collapseButton.GetComponentInChildren<TMP_Text>().text = russian ? "Свернуть" : "Minimize";
+            restoreButton.GetComponentInChildren<TMP_Text>().text = russian ? "К итогам" : "Back to results";
+            panel.gameObject.SetActive(true);
+            collapseButton.gameObject.SetActive(false);
+            restoreButton.gameObject.SetActive(false);
+        }
+
+        private Button CreateViewButton(string name, Transform parent, Vector2 anchor, Vector2 offset, Action clicked)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            var rect = (RectTransform)root.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = anchor;
+            rect.anchoredPosition = offset;
+            rect.sizeDelta = new Vector2(188, 46);
+
+            var image = root.GetComponent<Image>();
+            image.color = new Color32(83, 54, 35, 255);
+            var button = root.GetComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => clicked());
+
+            var label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI))
+                .GetComponent<TextMeshProUGUI>();
+            label.rectTransform.SetParent(rect, false);
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+            label.font = menuButton.GetComponentInChildren<TMP_Text>(true).font;
+            label.fontSize = 23;
+            label.alignment = TextAlignmentOptions.Center;
+            label.color = new Color32(247, 225, 187, 255);
+            label.raycastTarget = false;
+            return button;
+        }
+
+        private void Collapse()
+        {
+            if (!IsRevealComplete) return;
+            panel.gameObject.SetActive(false);
+            SetAlpha(dimmer, 0);
+            restoreButton.gameObject.SetActive(true);
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(restoreButton.gameObject);
+        }
+
+        private void Restore()
+        {
+            if (!IsRevealComplete) return;
+            restoreButton.gameObject.SetActive(false);
+            panel.gameObject.SetActive(true);
+            SetAlpha(dimmer, dimmerAlpha);
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(collapseButton.gameObject);
         }
 
         private void EnsureButtonGroup()

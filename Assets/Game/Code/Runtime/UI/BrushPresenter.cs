@@ -13,9 +13,7 @@ namespace RGBPixelCanvas.UI
         private readonly CanvasPointerInput input;
         private readonly BrushPaletteView palette;
         private readonly BrushSettings settings;
-        private readonly PaintCadence colorCadence;
         private PaintCadence rgbCadence;
-        private PaintCadence Cadence => colorStroke ? colorCadence : rgbCadence;
         private Vector2Int previous;
         private int pathVersion;
         private bool drawing;
@@ -36,7 +34,6 @@ namespace RGBPixelCanvas.UI
             this.colors = colors; this.eyedropper = eyedropper;
             if (colors != null) colors.Changed += ToolChanged;
             if (eyedropper != null) eyedropper.Changed += ToolChanged;
-            colorCadence = new PaintCadence(settings.ImpactsPerSecond);
             rgbCadence = new PaintCadence(impactsPerSecond);
             input.StrokeStarted += Begin;
             input.StrokeEnded += End;
@@ -55,18 +52,26 @@ namespace RGBPixelCanvas.UI
             }
             colorStroke = colors != null && colors.Enabled;
             strokeColor = colorStroke && input.StrokeDirection > 0 ? colors.Active : default;
-            processor.BeginStroke(); Cadence.Reset(); drawing = true;
+            processor.BeginStroke(); rgbCadence.Reset(); drawing = true;
             previous = Pixel(normalized); pathVersion = input.PathVersion;
             Paint(previous, previous);
         }
         public void Tick(float seconds)
         {
             if (!drawing) return;
-            if (!input.IsInside) { Cadence.Reset(); return; }
+            if (!input.IsInside) { rgbCadence.Reset(); return; }
             var current = Pixel(input.Position);
-            if (pathVersion != input.PathVersion)
-            { previous = current; pathVersion = input.PathVersion; Cadence.Reset(); }
-            int count = Cadence.Advance(Math.Min(seconds, .25f));
+            bool disconnected = pathVersion != input.PathVersion;
+            if (disconnected)
+            { previous = current; pathVersion = input.PathVersion; rgbCadence.Reset(); }
+            if (colorStroke)
+            {
+                // Absolute color follows the pointer. Only incremental RGB steps need a timer.
+                if (disconnected || current != previous) Paint(previous, current);
+                previous = current;
+                return;
+            }
+            int count = rgbCadence.Advance(Math.Min(seconds, .25f));
             var start = previous;
             for (int i = 1; i <= count; i++)
             {

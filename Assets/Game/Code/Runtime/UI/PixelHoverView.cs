@@ -13,6 +13,17 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private RectTransform highlight, tooltip;
         [SerializeField] private TMP_Text label;
         [SerializeField] private Image currentSwatch, targetSwatch;
+        private const string RatiosKey = "settings.showColorRatios";
+        private static bool? showRatios;
+        internal static bool ShowRatios
+        {
+            get => showRatios ??= PlayerPrefs.GetInt(RatiosKey, 1) != 0;
+            set
+            {
+                showRatios = value;
+                PlayerPrefs.SetInt(RatiosKey, value ? 1 : 0);
+            }
+        }
         private int lastX = -1, lastY = -1;
         private Color lastCurrent, lastTarget;
         private RectTransform[] edges;
@@ -29,7 +40,7 @@ namespace RGBPixelCanvas.UI
                 !navigation.TryLocalPoint(navigation.Input.Position, out var point) ||
                 !navigation.State.TryGetPixel(point.x, point.y, textureView.Width, textureView.Height, out int x, out int y))
             { Hide(); return; }
-            highlight.gameObject.SetActive(true); tooltip.gameObject.SetActive(true);
+            highlight.gameObject.SetActive(true);
             var size = navigation.Content.rect.size;
             highlight.sizeDelta = new Vector2(size.x / textureView.Width, size.y / textureView.Height);
             highlight.anchoredPosition = new Vector2((x + .5f) / textureView.Width * size.x - size.x * .5f,
@@ -42,6 +53,8 @@ namespace RGBPixelCanvas.UI
                 edge.sizeDelta = edge.anchorMin.x != edge.anchorMax.x
                     ? new Vector2(0, thickness) : new Vector2(thickness, 0);
             }
+            tooltip.gameObject.SetActive(ShowRatios);
+            if (!ShowRatios) return;
             var parent = (RectTransform)tooltip.parent;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, navigation.Input.Position, null, out var position);
             position += new Vector2(22, -22);

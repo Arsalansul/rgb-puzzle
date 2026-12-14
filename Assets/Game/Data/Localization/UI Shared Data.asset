@@ -15,6 +15,14 @@ MonoBehaviour:
   m_TableCollectionName: UI
   m_TableCollectionNameGuidString: 38f39ac9c3a4f8d49b4c71a71d7d188f
   m_Entries:
+  - m_Id: 8153129900
+    m_Key: settings.ratios.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8153129901
+    m_Key: settings.ratios.off
+    m_Metadata:
+      m_Items: []
   - m_Id: 1663430656
     m_Key: settings.title
     m_Metadata:

@@ -3,6 +3,7 @@ using RGBPixelCanvas.Input;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
@@ -18,6 +19,32 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private Color selectedColor = new Color(.36f, .24f, .14f);
         [SerializeField] private Color idleColor = new Color(.17f, .14f, .12f);
         public bool IsOpen => overlay && overlay.activeSelf;
+        private LocalizeStringEvent ratioLabel;
+
+        private void Awake()
+        {
+            var button = Instantiate(doneButton, doneButton.transform.parent);
+            button.name = "ColorRatios";
+            var rect = (RectTransform)button.transform;
+            rect.anchoredPosition = new Vector2(0, -144);
+            rect.sizeDelta = new Vector2(600, 52);
+            foreach (RectTransform child in rect)
+                child.sizeDelta += rect.sizeDelta - ((RectTransform)doneButton.transform).sizeDelta;
+
+            ratioLabel = button.GetComponentInChildren<LocalizeStringEvent>(true);
+            RefreshRatioLabel();
+            button.onClick.AddListener(() =>
+            {
+                PixelHoverView.ShowRatios = !PixelHoverView.ShowRatios;
+                RefreshRatioLabel();
+            });
+        }
+
+        private void RefreshRatioLabel()
+        {
+            ratioLabel.StringReference.SetReference("UI",
+                PixelHoverView.ShowRatios ? "settings.ratios.on" : "settings.ratios.off");
+        }
 
         private void OnEnable()
         {

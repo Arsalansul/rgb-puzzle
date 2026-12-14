@@ -18,6 +18,14 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 8153129900
+    m_Localized: Show color ratios — On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8153129901
+    m_Localized: Show color ratios — Off
+    m_Metadata:
+      m_Items: []
   - m_Id: 1663430656
     m_Localized: Settings
     m_Metadata:

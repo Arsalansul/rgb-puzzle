@@ -18,6 +18,14 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 8153129900
+    m_Localized: Показывать пропорции цвета — вкл.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8153129901
+    m_Localized: Показывать пропорции цвета — выкл.
+    m_Metadata:
+      m_Items: []
   - m_Id: 1663430656
     m_Localized: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
     m_Metadata:

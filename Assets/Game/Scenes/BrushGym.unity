@@ -2633,6 +2633,7 @@ MonoBehaviour:
   surface: {fileID: 900070652}
   navigation: {fileID: 447236568}
   cursorTexture: {fileID: 2800000, guid: 19a1014c9b45b7f4583e4d7bde6a437b, type: 3}
+  brushTexture: {fileID: 2800000, guid: be82bf850389401d84cb3a356c74ef62, type: 3}
   hotspot: {x: 4, y: 27}
 --- !u!114 &447236575
 MonoBehaviour:

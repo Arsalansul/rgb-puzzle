@@ -11,7 +11,7 @@ namespace RGBPixelCanvas.UI
         [SerializeField] private CanvasNavigationInput input;
         [SerializeField] private CanvasPointerInput surface;
         [SerializeField] private CanvasNavigationController navigation;
-        [SerializeField] private Texture2D cursorTexture;
+        [SerializeField] private Texture2D cursorTexture, brushTexture;
         [SerializeField] private Vector2 hotspot = new Vector2(4, 27);
         private readonly List<RaycastResult> hits = new List<RaycastResult>(16);
         private PointerEventData pointer;
@@ -66,7 +66,7 @@ namespace RGBPixelCanvas.UI
                 next = cursorTexture;
                 point = hotspot;
             }
-            else if (show)
+            else if (show && brushTexture)
             {
                 var c = colors.Active;
                 Color selected = colors.Enabled ? new Color(c.R / 100f, c.G / 100f, c.B / 100f) : palette.ChannelColor;
@@ -77,53 +77,29 @@ namespace RGBPixelCanvas.UI
                     brush = MakeBrush(tip);
                 }
                 next = brush;
-                point = new Vector2(3, 28);
+                point = new Vector2(1, 1);
             }
             if (currentCursor == next) return;
             Cursor.SetCursor(next, point, CursorMode.Auto);
             currentCursor = next;
         }
 
-        // Two screen pixels per cell. The white rim keeps black paint visible.
-        private static readonly string[] Shape =
+        private Texture2D MakeBrush(Color paint)
         {
-            "            ### ",
-            "           #hhw#",
-            "          #hhww#",
-            "         #hhww# ",
-            "        #hhww#  ",
-            "       #hhww#   ",
-            "      ##hww#    ",
-            "     #+s#w#     ",
-            "    #++ss#      ",
-            "   +##ss#       ",
-            "  +ttt##        ",
-            "  +tttt+        ",
-            " +ttttt+        ",
-            " +tttt+         ",
-            "+ttt++          ",
-            "++++            "
-        };
-
-        private static Texture2D MakeBrush(Color paint)
-        {
-            var texture = new Texture2D(32, 32, TextureFormat.RGBA32, false)
-            { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < 32; y++)
-            for (int x = 0; x < 32; x++)
+            var pixels = brushTexture.GetPixels32();
+            for (int i = 0; i < pixels.Length; i++)
             {
-                Color color = Shape[y / 2][x / 2] switch
-                {
-                    '#' => new Color32(32, 26, 35, 255),
-                    'h' => new Color32(255, 201, 117, 255),
-                    'w' => new Color32(174, 87, 45, 255),
-                    's' => new Color32(139, 158, 177, 255),
-                    '+' => Color.white,
-                    't' => paint,
-                    _ => Color.clear
-                };
-                texture.SetPixel(x, 31 - y, color);
+                Color source = pixels[i];
+                // Cyan encodes paint intensity. Preserve neutral highlights and warm metal.
+                float intensity = Mathf.Min(source.g, source.b) - source.r;
+                if (intensity <= 0f || source.a == 0f) continue;
+                Color tinted = Color.white * source.r + paint * intensity;
+                tinted.a = source.a;
+                pixels[i] = tinted;
             }
+            var texture = new Texture2D(brushTexture.width, brushTexture.height, TextureFormat.RGBA32, false)
+            { wrapMode = TextureWrapMode.Clamp };
+            texture.SetPixels32(pixels);
             texture.Apply();
             return texture;
         }

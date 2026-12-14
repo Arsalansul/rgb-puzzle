@@ -22,7 +22,8 @@ public static class BuildEyedropperCursor
         importer.textureType=TextureImporterType.Cursor;importer.isReadable=true;importer.mipmapEnabled=false;importer.alphaIsTransparency=true;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.SaveAndReimport();
         var host=UnityEngine.Object.FindAnyObjectByType<BrushGymController>();var cursor=host.GetComponent<EyedropperCursor>() ?? host.gameObject.AddComponent<EyedropperCursor>();
         Set(cursor,"input",UnityEngine.Object.FindAnyObjectByType<CanvasNavigationInput>());Set(cursor,"surface",UnityEngine.Object.FindAnyObjectByType<CanvasPointerInput>());
-        Set(cursor,"navigation",UnityEngine.Object.FindAnyObjectByType<CanvasNavigationController>());Set(cursor,"cursorTexture",AssetDatabase.LoadAssetAtPath<Texture2D>(path));Set(host,"eyedropperCursor",cursor);
+        Set(cursor,"navigation",UnityEngine.Object.FindAnyObjectByType<CanvasNavigationController>());Set(cursor,"cursorTexture",AssetDatabase.LoadAssetAtPath<Texture2D>(path));
+        Set(cursor,"brushTexture",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/UI/BrushCursor.png"));Set(host,"eyedropperCursor",cursor);
         EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);return "32px cursor wired; hotspot at pipette tip";
     }
 }

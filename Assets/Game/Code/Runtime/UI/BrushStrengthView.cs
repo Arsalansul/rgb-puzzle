@@ -7,7 +7,7 @@ namespace RGBPixelCanvas.UI
 {
     public sealed class BrushStrengthView : MonoBehaviour
     {
-        public const string PreferenceKey = "painting.brushStrength";
+        public const string PreferenceKey = "painting.rgbImpactsPerSecond";
         [SerializeField] private Slider slider;
         [SerializeField] private TMP_Text valueLabel;
         private bool preferenceChanged;

@@ -315,11 +315,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1735037492260864
-    m_Localized: Brush strength
+    m_Localized: Brush speed
     m_Metadata:
       m_Items: []
   - m_Id: 1735037592924160
-    m_Localized: For RGB channels
+    m_Localized: RGB steps/sec
     m_Metadata:
       m_Items: []
   - m_Id: 1737252344819712

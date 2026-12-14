@@ -330,11 +330,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1735037492260864
-    m_Localized: "\u0421\u0438\u043B\u0430 \u043A\u0438\u0441\u0442\u0438"
+    m_Localized: Скорость кисти
     m_Metadata:
       m_Items: []
   - m_Id: 1735037592924160
-    m_Localized: "\u0414\u043B\u044F \u043A\u0430\u043D\u0430\u043B\u043E\u0432 RGB"
+    m_Localized: Шагов RGB/с
     m_Metadata:
       m_Items: []
   - m_Id: 1737252344819712

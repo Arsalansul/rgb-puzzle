@@ -112,15 +112,18 @@ namespace RGBPixelCanvas.Tests
             Assert.That(processor.Undo(), Is.False);
         }
 
-        [TestCase(30)]
-        [TestCase(60)]
-        [TestCase(144)]
-        public void HoldingForOneSecond_ProducesSameNumberOfImpacts(int frames)
+        [TestCase(1, 60)]
+        [TestCase(50, 60)]
+        [TestCase(100, 30)]
+        [TestCase(20, 30)]
+        [TestCase(20, 60)]
+        [TestCase(20, 144)]
+        public void HoldingForOneSecond_MatchesSelectedRate(int rate, int frames)
         {
-            var cadence = new PaintCadence(20);
+            var cadence = new PaintCadence(rate);
             int impacts = 0;
             for (int i = 0; i < frames; i++) impacts += cadence.Advance(1.0 / frames);
-            Assert.That(impacts, Is.EqualTo(20));
+            Assert.That(impacts, Is.EqualTo(rate));
         }
 
         [Test]

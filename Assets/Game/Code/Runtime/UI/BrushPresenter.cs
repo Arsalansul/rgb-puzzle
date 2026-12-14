@@ -13,7 +13,9 @@ namespace RGBPixelCanvas.UI
         private readonly CanvasPointerInput input;
         private readonly BrushPaletteView palette;
         private readonly BrushSettings settings;
-        private readonly PaintCadence cadence;
+        private readonly PaintCadence colorCadence;
+        private PaintCadence rgbCadence;
+        private PaintCadence Cadence => colorStroke ? colorCadence : rgbCadence;
         private Vector2Int previous;
         private int pathVersion;
         private bool drawing;
@@ -22,19 +24,20 @@ namespace RGBPixelCanvas.UI
         private bool colorStroke;
         private MixedColor strokeColor;
         private PaintChannel channel = PaintChannel.Blue;
-        private int strength;
-        public int Strength => strength;
+        private int impactsPerSecond;
+        public int ImpactsPerSecond => impactsPerSecond;
         public BrushPresenter(RgbCanvasModel model, IPaintCommandProcessor processor,
             CanvasPointerInput input, BrushPaletteView palette, BrushSettings settings,
             MixedPalette colors = null, EyedropperTool eyedropper = null)
         {
             this.model = model; this.processor = processor; this.input = input;
             this.palette = palette; this.settings = settings;
-            strength = Mathf.Clamp(settings.Amount, 1, 100);
+            impactsPerSecond = Mathf.Clamp(settings.ImpactsPerSecond, 1, 100);
             this.colors = colors; this.eyedropper = eyedropper;
             if (colors != null) colors.Changed += ToolChanged;
             if (eyedropper != null) eyedropper.Changed += ToolChanged;
-            cadence = new PaintCadence(settings.ImpactsPerSecond);
+            colorCadence = new PaintCadence(settings.ImpactsPerSecond);
+            rgbCadence = new PaintCadence(impactsPerSecond);
             input.StrokeStarted += Begin;
             input.StrokeEnded += End;
             palette.ChannelRequested += SelectChannel;
@@ -52,18 +55,18 @@ namespace RGBPixelCanvas.UI
             }
             colorStroke = colors != null && colors.Enabled;
             strokeColor = colorStroke && input.StrokeDirection > 0 ? colors.Active : default;
-            processor.BeginStroke(); cadence.Reset(); drawing = true;
+            processor.BeginStroke(); Cadence.Reset(); drawing = true;
             previous = Pixel(normalized); pathVersion = input.PathVersion;
             Paint(previous, previous);
         }
         public void Tick(float seconds)
         {
             if (!drawing) return;
-            if (!input.IsInside) { cadence.Reset(); return; }
+            if (!input.IsInside) { Cadence.Reset(); return; }
             var current = Pixel(input.Position);
             if (pathVersion != input.PathVersion)
-            { previous = current; pathVersion = input.PathVersion; cadence.Reset(); }
-            int count = cadence.Advance(Math.Min(seconds, .25f));
+            { previous = current; pathVersion = input.PathVersion; Cadence.Reset(); }
+            int count = Cadence.Advance(Math.Min(seconds, .25f));
             var start = previous;
             for (int i = 1; i <= count; i++)
             {
@@ -81,14 +84,15 @@ namespace RGBPixelCanvas.UI
                 processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, strokeColor));
                 return;
             }
-            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, strength * input.StrokeDirection));
+            processor.Execute(new PaintStrokeCommand(from.x, from.y, to.x, to.y, settings.PixelSize, channel, input.StrokeDirection));
         }
-        public void SetStrength(int value)
+        public void SetImpactsPerSecond(int value)
         {
             value = Mathf.Clamp(value, 1, 100);
-            if (strength == value) return;
+            if (impactsPerSecond == value) return;
             input.CancelStroke();
-            strength = value;
+            impactsPerSecond = value;
+            rgbCadence = new PaintCadence(value);
         }
         private void End()
         {

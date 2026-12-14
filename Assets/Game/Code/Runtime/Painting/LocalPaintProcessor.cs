@@ -8,6 +8,10 @@ namespace RGBPixelCanvas.Painting
     {
         private readonly RgbCanvasModel model;
         private readonly int undoLimit;
+        private const int SnapRadius = 3;
+        private readonly PuzzleDefinition puzzle;
+        private PaintStrokeCommand lastCommand;
+        private bool hasEndpoint;
         private readonly List<ushort[]> history = new List<ushort[]>();
         private ushort[] beforeStroke;
         private bool strokeChanged;
@@ -15,9 +19,12 @@ namespace RGBPixelCanvas.Painting
         private uint generation;
         public event Action<PixelRegion> Changed;
         public bool CanUndo => history.Count > 0;
-        public LocalPaintProcessor(RgbCanvasModel model, int undoLimit)
+        public LocalPaintProcessor(RgbCanvasModel model, int undoLimit, PuzzleDefinition puzzle = null)
         {
             this.model = model ?? throw new ArgumentNullException(nameof(model));
+            if (puzzle != null && (puzzle.Width != model.Width || puzzle.Height != model.Height))
+                throw new ArgumentException("Puzzle dimensions must match the canvas", nameof(puzzle));
+            this.puzzle = puzzle;
             this.undoLimit = Math.Max(0, undoLimit);
             visited = new uint[model.Width * model.Height];
         }
@@ -29,6 +36,19 @@ namespace RGBPixelCanvas.Painting
         }
         public void EndStroke()
         {
+            if (hasEndpoint)
+            {
+                hasEndpoint = false;
+                int x = lastCommand.ToX, y = lastCommand.ToY;
+                var channel = lastCommand.Channel;
+                int target = puzzle.Target[(y * model.Width + x) * 3 + (int)channel];
+                int delta = target - model.GetChannel(x, y, channel);
+                if (delta != 0 && Math.Abs(delta) <= SnapRadius && model.Add(x, y, channel, delta))
+                {
+                    strokeChanged = true;
+                    Changed?.Invoke(new PixelRegion(x, y, 1, 1));
+                }
+            }
             if (strokeChanged && beforeStroke != null)
             {
                 if (history.Count == undoLimit) history.RemoveAt(0);
@@ -76,6 +96,8 @@ namespace RGBPixelCanvas.Painting
                 if (twice >= dy) { error += dy; cx += sx; }
                 if (twice <= dx) { error += dx; cy += sy; }
             }
+            hasEndpoint = puzzle != null && !command.ReplaceColor;
+            if (hasEndpoint) lastCommand = command;
             if (!changed) return;
             strokeChanged = true;
             Changed?.Invoke(new PixelRegion(minX, minY, maxX - minX + 1, maxY - minY + 1));

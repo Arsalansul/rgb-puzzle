@@ -48,7 +48,7 @@ namespace RGBPixelCanvas.UI
             if (eyedropperCursor) eyedropperCursor.Initialize(eyedropper);
             progress.Palette.Changed += MarkColorDirty;
             if (eyedropperView) eyedropperView.Initialize(progress.Palette, eyedropper);
-            processor = new LocalPaintProcessor(model, settings.UndoLimit);
+            processor = new LocalPaintProcessor(model, settings.UndoLimit, progress.Puzzle);
             canvasView.Initialize(model, processor, progress.Puzzle.DisplayColors());
             processor.Changed += MarkDirty;
             if (hintView) hintView.Initialize(progress.Hints, model, progress.Puzzle);

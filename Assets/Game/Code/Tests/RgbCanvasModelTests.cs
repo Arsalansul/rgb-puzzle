@@ -7,6 +7,25 @@ namespace RGBPixelCanvas.Tests
 {
     public sealed class RgbCanvasModelTests
     {
+        [TestCase(47, 50)]
+        [TestCase(53, 50)]
+        [TestCase(54, 54)]
+        public void EndStroke_SnapsOnlyEndpointAndSelectedChannel(int amount, int expected)
+        {
+            var model = new RgbCanvasModel(2, 1, 100);
+            var puzzle = new PuzzleDefinition(2, 1, new byte[] { 50, 2, 0, 50, 2, 0 });
+            var processor = new LocalPaintProcessor(model, 1, puzzle);
+            processor.BeginStroke();
+            processor.Execute(new PaintStrokeCommand(0, 0, 1, 0, 1, PaintChannel.Red, amount));
+            Assert.That(model.GetChannel(1, 0, PaintChannel.Red), Is.EqualTo(amount));
+            processor.EndStroke();
+            Assert.That(model.GetChannel(1, 0, PaintChannel.Red), Is.EqualTo(expected));
+            Assert.That(model.GetChannel(0, 0, PaintChannel.Red), Is.EqualTo(amount));
+            Assert.That(model.GetChannel(1, 0, PaintChannel.Green), Is.Zero);
+            processor.Undo();
+            Assert.That(model.GetChannel(1, 0, PaintChannel.Red), Is.Zero);
+        }
+
         [Test]
         public void Subtraction_ChangesOnlySelectedChannelAndClampsAtZero()
         {
